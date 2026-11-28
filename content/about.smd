@@ -1,0 +1,10 @@
+---
+.title = "About",
+.description = "About Me",
+.date = .date("2026-01-01T00:00:00"),
+.authors = ["Pratyay Mustafi"],
+.layout = "page.shtml",
+.draft = false,
+---
+
+Pratyay Mustafi A passionate 

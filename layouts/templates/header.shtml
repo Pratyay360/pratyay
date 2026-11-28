@@ -1,6 +1,6 @@
 <extend template="head.shtml">
 <header id="site-nav">
-	<nav aria-label="Main Navigation">
+	<nav aria-label="Pratyay Mustafi">
 		<a href="#main-content" tabindex="0">Skip</a>
 		<ul>
 			<li id="home">

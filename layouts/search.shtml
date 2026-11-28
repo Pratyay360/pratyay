@@ -1,9 +1,8 @@
 <extend template="footer.shtml">
 <main id="main-content">
 	<div data-pagefind-ignore="all">
-		<!--<link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@pagefind/component-ui@1.6.0/+esm">-->
-		<script type="module" src="/pagefind/pagefind-component-ui.js"></script>
-		<link type="text/css" rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+		<script type="module" defer src="/pagefind/pagefind-component-ui.js"></script>
+		<link type="text/css" defer rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
 		<h1 :text="$page.title"></h1>
 		<div :html="$page.content()"></div>
 		<pagefind-config excerpt-length="20"></pagefind-config>

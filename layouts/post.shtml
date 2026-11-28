@@ -12,11 +12,7 @@
 				</span>
 			</small>
 		</p>
-		<a class="p-author h-card u-url" href="$site.host_url" style="display:none" rel="author">Pratyay Mustafi</a>
-		<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
-			<span itemprop="name">Pratyay Mustafi</span>
-			<link itemprop="url" href="$site.host_url">
-		</div>
+
 		<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
 			<span itemprop="name">Pratyay Mustafi</span>
 			<link itemprop="url" href="$site.host_url">
