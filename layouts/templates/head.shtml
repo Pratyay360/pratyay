@@ -3,13 +3,10 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="generator" content="Zine - https://zine-ssg.io">
-	<meta name="canonical" href="$site.host_url">
+	<link rel="canonical" href="$site.host_url.addPath($page.link())">
 	<meta name="author" content="Pratyay Mustafi">
-	<ctx :if="$page.link().eql('/404/')">
-		<meta name="robots" content="index">
-	</ctx>
-	<ctx :if="$page.link().eql('/search/')">
-		<meta name="robots" content="index, follow">
+	<ctx :if="$page.link().eql('/404/').or($page.link().eql('/search/'))">
+		<meta name="robots" content="noindex, follow">
 	</ctx>
 	<ctx :if="$page.link().eql('/search/').or($page.link().eql('/404/')).not()">
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -114,26 +111,24 @@
 		<title :text="$site.title.prefix($page.title, ' - ')"></title>
 	</ctx>
 	<link rel="dns-prefetch" href="https://pratyay.goatcounter.com">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="$site.asset('css/duckquill.css').link()">
 	<link rel="stylesheet" href="$site.asset('css/icons.css').link()">
 	<link rel="stylesheet" href="$site.asset('css/style.css').link()">
 	<link rel="stylesheet" href="$site.asset('css/highlight.css').link()">
-	<!--<link rel="preconnect" href="https://fly.webp.se">-->
-	<link rel="preconnect dns-prefetch" type="text/css" href="https://fonts.googleapis.com">
-	<link rel="preconnect dns-prefetch" type="text/css" href="https://fonts.gstatic.com" crossorigin>
-
-	<link type="text/css" rel="stylesheet preconnect dns-prefetch" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
-	<link rel="alternate preconnect dns-prefetch" type="application/rss+xml" title="All posts" href="$site.index().alternative('rss').link()">
-	<link rel="me preconnect dns-prefetch" href="https://mastodon.social/@realPratyay">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+	<link rel="alternate" type="application/rss+xml" title="All posts" href="$site.index().alternative('rss').link()">
+	<link rel="me" href="https://mastodon.social/@realPratyay">
 	<link rel="me" href="https://github.com/Pratyay360">
-	<link rel="stylesheet dns-prefetch" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
 	<script type="module" src="$site.asset('js/theme-switcher.js').link()"></script>
 	<script type="module" src="$site.asset('js/closable.js').link()"></script>
-	<!--<script defer src="$site.asset('js/image.js').link()"></script>-->
 	<script defer src="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/temml.min.js"></script>
-	<script rel="preconnect dns-prefetch module" defer src="$site.asset('js/view-counter.js').link()"></script>
+	<script defer src="$site.asset('js/view-counter.js').link()"></script>
 	<ctx :if="$site.page('').isCurrent()">
-		<script rel="preconnect dns-prefetch" async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPDN9C9C"></script>
+		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPDN9C9C"></script>
 		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
