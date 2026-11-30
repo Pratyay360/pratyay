@@ -41,7 +41,7 @@
 		<div id="buttons-container">
 			<ctx :if="$page.custom.get?('toc')">
 				<details id="toc" class="closable">
-					<summary title="Table of Contents">
+					<summary title="Table of Contents" aria-label="Table of Contents">
 						<i class="fa-solid fa-list" aria-hidden="true"></i>
 					</summary>
 					<div>
@@ -57,7 +57,7 @@
 		<div class="e-content" itemprop="articleBody" :html="$page.content()"></div>
 	</article>
 
-	<nav id="post-nav">
+	<nav id="post-nav" aria-label="Post navigation">
 		<ctx :if="$page.prevPage?()">
 			<a class="post-nav-item post-nav-prev" href="$if.link()" title="$if.title">
 				<div class="nav-arrow">Previous</div>

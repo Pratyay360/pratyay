@@ -45,11 +45,11 @@
 		<div class="footer-buttons">
 			<a href="https://notbyai.fyi/" ><img src="$site.asset('buttons/by_human.svg').link()" alt="By Human" width="97" height="31" loading="lazy" decoding="async"></a>
 			<a href="$site.page('blog').link()"><img src="$site.asset('buttons/blogs.webp').link()" alt="Blogs button" width="80" height="15" loading="lazy" decoding="async"></a>
-			<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license "><img src="$site.asset('buttons/cc.webp').link()" alt="Creative Commons" width="88" height="31" loading="lazy" decoding="async"></a>
+			<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license"><img src="$site.asset('buttons/cc.webp').link()" alt="Creative Commons" width="88" height="31" loading="lazy" decoding="async"></a>
 			<span><img src="$site.asset('buttons/eyes.webp').link()" alt="Eyes icon" width="88" height="31" loading="lazy" decoding="async"></span>
-			<a href="https://fedoraproject.org/" rel=""><img src="$site.asset('buttons/fedora.webp').link()" alt="Fedora Project" width="88" height="31" loading="lazy" decoding="async"></a>
-	`		<a href="https://pratyay.goatcounter.com/" rel=""><img src="$site.asset('buttons/goat.webp').link()" alt="GoatCounter analytics" width="88" height="31" loading="lazy" decoding="async"></a>
-			<a href="https://www.kernel.org/" rel=""><img src="$site.asset('buttons/linoox.webp').link()" alt="Linux kernel" width="80" height="15" loading="lazy" decoding="async"></a>
+			<a href="https://fedoraproject.org/"><img src="$site.asset('buttons/fedora.webp').link()" alt="Fedora Project" width="88" height="31" loading="lazy" decoding="async"></a>
+			<a href="https://pratyay.goatcounter.com/"><img src="$site.asset('buttons/goat.webp').link()" alt="GoatCounter analytics" width="88" height="31" loading="lazy" decoding="async"></a>
+			<a href="https://www.kernel.org/"><img src="$site.asset('buttons/linoox.webp').link()" alt="Linux kernel" width="80" height="15" loading="lazy" decoding="async"></a>
 			<img src="$site.asset('buttons/milkandcookies.webp').link()" alt="Milk and Cookies" width="80" height="15" loading="lazy" decoding="async">
 			<img src="$site.asset('buttons/nosmoking.webp').link()" alt="No Smoking" width="88" height="31" loading="lazy" decoding="async">
 			<a href="https://app.youform.com/forms/8kgi7jvm" ><img src="$site.asset('buttons/contact.webp').link()" alt="Contact form" width="88" height="31" loading="lazy" decoding="async"></a>
