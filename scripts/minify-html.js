@@ -4,6 +4,7 @@ const path = require('path');
 function walk(dir) {
   let files = [];
   for (const name of fs.readdirSync(dir)) {
+    if (name === 'pagefind') continue;
     const full = path.join(dir, name);
     const stat = fs.statSync(full);
     if (stat.isDirectory()) files = files.concat(walk(full));
@@ -37,23 +38,23 @@ function minifyHtml(html) {
   // Remove leading/trailing whitespace
   html = html.trim();
 
-  // Put blocks back
+  // Put blocks back using a replacement function so $ sequences inside code/scripts are literal
   for (let i = 0; i < blocks.length; i++) {
     const token = `__MINIFY_BLOCK_${i}__`;
-    html = html.replace(token, blocks[i]);
+    html = html.replace(token, () => blocks[i]);
   }
   return html;
 }
 
-const targetDir = path.join(process.cwd(), 'public', 'blog');
+const targetDir = path.join(process.cwd(), 'public');
 if (!fs.existsSync(targetDir)) {
-  console.error('Directory public/blog not found');
+  console.error('Directory public not found');
   process.exit(1);
 }
 
 const files = walk(targetDir);
 if (files.length === 0) {
-  console.log('No HTML files found under public/blog');
+  console.log('No HTML files found under public');
   process.exit(0);
 }
 

@@ -1,6 +1,6 @@
 {
 	"scripts": {
-		"build": "cd public && parcel build \"**/*.html\" --dist-dir . && cd .."
+		"build": "node scripts/fix-external-links.js && node scripts/minify.js && node scripts/minify-html.js"
 	},
 	"devDependencies": {
 		"@parcel/config-default": "^2.16.4",

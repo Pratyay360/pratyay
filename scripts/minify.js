@@ -5,14 +5,17 @@
 // assets/ stay untouched and only the generated output gets minified.
 // Already-minified files (*.min.js / *.min.css) and generated bundles
 // (public/pagefind) are skipped.
-import { readdir, stat } from "node:fs/promises";
-import { spawn } from "node:child_process";
+import { readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const lightningcss = require("lightningcss");
+const swc = require("@swc/core");
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TARGET_DIRS = ["public/css", "public/js"];
 const SKIP_DIRS = new Set(["pagefind"]);
-const ESBUILD_VERSION = "0.25";
 
 const isMinified = (file) => /\.min\.(?:js|css)$/i.test(file);
 
@@ -29,21 +32,6 @@ async function collect(dir, out = []) {
 	return out;
 }
 
-function run(cmd, args) {
-	return new Promise((resolve, reject) => {
-		const child = spawn(cmd, args, {
-			stdio: ["ignore", "ignore", "pipe"],
-			env: { ...process.env, npm_config_cache: process.env.npm_config_cache || "/tmp/npm-cache" },
-		});
-		let stderr = "";
-		child.stderr.on("data", (chunk) => (stderr += chunk));
-		child.on("error", reject);
-		child.on("close", (code) =>
-			code === 0 ? resolve() : reject(new Error(`${cmd} exited ${code}: ${stderr.trim()}`)),
-		);
-	});
-}
-
 const files = (await Promise.all(TARGET_DIRS.map((dir) => collect(path.join(ROOT, dir))))).flat();
 
 if (files.length === 0) {
@@ -58,7 +46,23 @@ let failed = 0;
 for (const file of files) {
 	const size = (await stat(file)).size;
 	try {
-		await run("npx", ["-y", `esbuild@${ESBUILD_VERSION}`, file, "--minify", "--allow-overwrite", "--log-level=error", `--outfile=${file}`]);
+		if (file.endsWith(".css")) {
+			const code = await readFile(file);
+			const result = lightningcss.transform({
+				filename: path.basename(file),
+				code,
+				minify: true,
+			});
+			await writeFile(file, result.code);
+		} else {
+			const code = await readFile(file, "utf8");
+			const result = swc.minifySync(code, {
+				compress: true,
+				mangle: true,
+				module: true,
+			});
+			await writeFile(file, result.code, "utf8");
+		}
 		const next = (await stat(file)).size;
 		before += size;
 		after += next;

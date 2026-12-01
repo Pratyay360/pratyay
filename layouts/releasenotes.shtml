@@ -3,6 +3,7 @@
 	<h1 :text="$page.title"></h1>
 	<div :html="$page.content()"></div>
 
+	<h2 class="visually-hidden">Notes</h2>
 	<div id="article-list" :loop="$page.subpages()">
 		<article :if="$loop.it.isSection().not()">
 			<a href="$loop.it.link()"

@@ -10,7 +10,7 @@
     <ttl>60</ttl>
     <lastBuildDate :text="$build.generated.formatHTTP()"></lastBuildDate>
     <ctx :loop="$page.leaves()">
-      <ctx :if="$loop.it.link().eql('/search/').or($loop.it.link().eql('/sitemap/')).or($loop.it.link().eql('/contactme/')).or($loop.it.link().eql('/404/')).not()">
+      <ctx :if="$loop.it.link().eql('/search/').or($loop.it.link().eql('/sitemap/')).or($loop.it.link().eql('/contactme/')).or($loop.it.link().eql('/privacy/')).or($loop.it.link().eql('/about/')).or($loop.it.link().eql('/404/')).not()">
         <item>
           <title :text="$loop.it.title"></title>
           <description :text="$loop.it.content()"></description>

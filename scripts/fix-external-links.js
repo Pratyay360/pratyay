@@ -19,6 +19,15 @@ function stripHtml(html) {
   return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'");
+}
+
 function generateBreadcrumbs(urlPath, pageTitle) {
   const parts = urlPath.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
   if (parts.length === 0) return null;
@@ -91,55 +100,59 @@ for (const file of walk("public")) {
 
   // 3. Extract metadata for Schema.org JSON-LD
   const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
-  let rawTitle = titleMatch ? titleMatch[1].trim() : "";
+  let rawTitle = titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : "";
   let cleanTitle = rawTitle.replace(/\s*[-|]\s*Pratyay Mustafi.*$/i, "").trim();
   if (!cleanTitle) cleanTitle = rawTitle;
 
   const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["'](.*?)["']/i);
-  const description = descMatch ? descMatch[1].trim() : "";
+  const description = descMatch ? decodeHtmlEntities(descMatch[1].trim()) : "";
 
   const canonicalMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["'](.*?)["']/i);
   const canonicalUrl = canonicalMatch ? canonicalMatch[1].trim() : `${SITE_URL}${urlPath}`;
+
+  const isNoindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html);
 
   const dateMatch = html.match(/<meta\s+property=["']article:published_time["']\s+content=["'](.*?)["']/i);
   const publishedDate = dateMatch ? dateMatch[1].trim() : "";
 
   const tagMatches = [...html.matchAll(/<meta\s+property=["']article:tag["']\s+content=["'](.*?)["']/gi)];
-  const tags = tagMatches.map(m => m[1].trim());
+  const tags = tagMatches.map(m => decodeHtmlEntities(m[1].trim()));
 
   const jsonLdSnippets = [];
 
-  // 4. Breadcrumb schema for non-root pages (skip error pages)
+  // 4. Breadcrumb schema for non-root indexable pages (skip error/noindex pages)
   const is404 = urlPath === "/404/" || urlPath === "/404.html" || urlPath.startsWith("/404");
-  if (urlPath !== "/" && urlPath !== "" && !is404) {
+  if (urlPath !== "/" && urlPath !== "" && !is404 && !isNoindex) {
     const breadcrumbs = generateBreadcrumbs(urlPath, cleanTitle);
     if (breadcrumbs) {
       jsonLdSnippets.push(breadcrumbs);
     }
   }
 
-  // 5. BlogPosting schema for blog posts
+  // 5. BlogPosting / Article schema for blog posts, notes, and devlog entries
   const isBlogPost = urlPath.startsWith("/blog/") && urlPath !== "/blog/" && html.includes('itemtype="https://schema.org/BlogPosting"');
-  if (isBlogPost) {
+  const isArticleNote = (urlPath.startsWith("/notes/") && urlPath !== "/notes/") || (urlPath.startsWith("/devlog/") && urlPath !== "/devlog/");
+  if (isBlogPost || isArticleNote) {
     let wordCount = 0;
-    const contentMatch = html.match(/<div class="e-content"[^>]*>([\s\S]*?)<\/div>/i);
+    const contentMatch = html.match(/<div class="(?:e-content|post)"[^>]*>([\s\S]*?)<\/div>/i);
     if (contentMatch) {
       const text = stripHtml(contentMatch[1]);
       wordCount = text.split(/\s+/).filter(Boolean).length;
     }
 
-    const blogPosting = {
+    const articleSchema = {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": isBlogPost ? "BlogPosting" : "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": canonicalUrl
       },
+      "url": canonicalUrl,
       "headline": cleanTitle,
-      "description": description,
+      "description": description || undefined,
       "image": LOGO_URL,
-      "datePublished": publishedDate,
-      "dateModified": publishedDate,
+      "datePublished": publishedDate || undefined,
+      "dateModified": publishedDate || undefined,
       "author": {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
@@ -151,17 +164,14 @@ for (const file of walk("public")) {
         "@id": `${SITE_URL}/#person`,
         "name": AUTHOR_NAME,
         "url": `${SITE_URL}/`,
-        "logo": {
-          "@type": "ImageObject",
-          "url": LOGO_URL
-        }
+        "image": LOGO_URL
       },
       "inLanguage": "en-US",
       "keywords": tags.length > 0 ? tags.join(", ") : undefined,
       "wordCount": wordCount > 0 ? wordCount : undefined
     };
 
-    jsonLdSnippets.push(blogPosting);
+    jsonLdSnippets.push(articleSchema);
   }
 
   // Remove any previously injected SEO JSON-LD to prevent duplication on multiple runs

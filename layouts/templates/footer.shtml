@@ -54,7 +54,7 @@
 			<img src="$site.asset('buttons/nosmoking.webp').link()" alt="No Smoking" width="88" height="31" loading="lazy" decoding="async">
 			<a href="https://app.youform.com/forms/8kgi7jvm" ><img src="$site.asset('buttons/contact.webp').link()" alt="Contact form" width="88" height="31" loading="lazy" decoding="async"></a>
 			<a href="https://buymeacoffee.com/Pratyay360"><img src="$site.asset('buttons/buymeacoffee.svg').link()" alt="Buy Me A Coffee" width="88" height="31" loading="lazy" decoding="async"></a>
-			<a href="/privacy/"><img src="https://i.ibb.co/8L65RRQB/my-badge.gif" alt="" width="88" height="31" loading="lazy" decoding="async"></a>
+			<a href="/privacy/" aria-label="Privacy Policy"><img src="https://i.ibb.co/8L65RRQB/my-badge.gif" alt="Privacy Policy badge" width="88" height="31" loading="lazy" decoding="async"></a>
 		</div>
 		<div id="wcb" class="carbonbadge"></div>
 		<div>

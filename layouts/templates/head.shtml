@@ -3,14 +3,24 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="generator" content="Zine - https://zine-ssg.io">
-	<link rel="canonical" href="$site.host_url.addPath($page.link())">
+	<meta name="description" content="$page.description.len().gt(0).then($page.description, 'Personal blog and technical guides by Pratyay Mustafi covering Linux, dotfiles, containerization, Tauri, and open source development.')">
+	<ctx :if="$page.custom.get?('noindex')">
+		<meta name="robots" content="noindex, nofollow">
+	</ctx>
+	<ctx :if="$page.custom.getOr('noindex', false).not()">
+		<meta name="robots" content="index, follow, max-image-preview:large">
+		<link rel="canonical" href="$site.host_url.addPath($page.link())">
+	</ctx>
 	<meta name="author" content="Pratyay Mustafi">
 	<meta property="og:title" content="$page.title">
 	<meta name="ahrefs-site-verification" content="d3773a4e761cae81cfc313a1f250e863c527544e86f99edc96fd82d01cceb2cb">
 	<meta property="og:description" content="$page.description.len().gt(0).then($page.description, 'Personal blog and technical guides by Pratyay Mustafi covering Linux, dotfiles, containerization, Tauri, and open source development.')">
 	<meta property="og:url" content="$site.host_url.addPath($page.link())">
-	<meta property="og:type" content="$page.isSection().then('website', 'article')">
-	<ctx :if="$page.isSection().not()">
+	<ctx :if="$page.isSection().or($page.link().eql('/about/')).or($page.link().eql('/contactme/')).or($page.link().eql('/privacy/')).or($page.link().eql('/search/')).or($page.link().eql('/sitemap/')).or($page.link().eql('/404/'))">
+		<meta property="og:type" content="website">
+	</ctx>
+	<ctx :if="$page.isSection().or($page.link().eql('/about/')).or($page.link().eql('/contactme/')).or($page.link().eql('/privacy/')).or($page.link().eql('/search/')).or($page.link().eql('/sitemap/')).or($page.link().eql('/404/')).not()">
+		<meta property="og:type" content="article">
 		<meta property="article:published_time" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
 		<meta property="article:modified_time" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
 		<meta property="article:author" content="Pratyay Mustafi">
@@ -45,7 +55,7 @@
 			"@type": "Person",
 			"@id": "https://www.pratyay.online/#person",
 			"name": "Pratyay Mustafi",
-			"url": "https://www.pratyay.online/about/",
+			"url": "https://www.pratyay.online/",
 			"image": "https://www.pratyay.online/fanzine.webp",
 			"description": "Software developer, Linux enthusiast, and open source contributor.",
 			"jobTitle": "Software Developer",
@@ -84,7 +94,7 @@
 	<meta name="color-scheme" content="light dark">
 	<style type="text/css">
 		:root {
-			--accent-color: --bg-color;
+			--accent-color: var(--bg-color);
 		}
 		[data-theme="dark"] {
 			--accent-color: #ffa348;
@@ -118,7 +128,9 @@
 	<link rel="me" href="https://github.com/Pratyay360">
 	<script type="module" src="$site.asset('js/theme-switcher.js').link()"></script>
 	<script type="module" src="$site.asset('js/closable.js').link()"></script>
-	<script defer src="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/temml.min.js"></script>
+	<ctx :if="$page.custom.get?('math')">
+		<script defer src="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/temml.min.js"></script>
+	</ctx>
 	<script defer src="$site.asset('js/view-counter.js').link()"></script>
 	<ctx :if="$site.page('').isCurrent()">
 		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPDN9C9C"></script>

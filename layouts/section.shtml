@@ -3,6 +3,7 @@
 	<h1 :text="$page.title"></h1>
 	<div :html="$page.content()"></div>
 
+	<h2 class="visually-hidden">Entries</h2>
 	<div id="article-list" :loop="$page.subpages()">
 		<article>
 			<a href="$loop.it.link()" aria-hidden="true" tabindex="-1"></a>

@@ -13,17 +13,18 @@
 			</small>
 		</p>
 
+		<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+			<span itemprop="name">Pratyay Mustafi</span>
+			<link itemprop="url" href="$site.host_url">
+		</div>
 		<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
 			<span itemprop="name">Pratyay Mustafi</span>
 			<link itemprop="url" href="$site.host_url">
-			<div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
-				<link itemprop="url" href="$site.host_url.addPath($site.asset('fanzine.webp').link())">
-			</div>
+			<link itemprop="image" href="$site.host_url.addPath($site.asset('fanzine.webp').link())">
 		</div>
 		<meta itemprop="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
 		<meta itemprop="description" content="$page.description">
 		<meta itemprop="inLanguage" content="en-US">
-		<link itemprop="stylesheet" href="https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.css">
 		<link itemprop="mainEntityOfPage" href="$site.host_url.addPath($page.link())">
 		<link class="u-url" href="$site.host_url.addPath($page.link())">
 		<meta itemprop="image" content="$site.host_url.addPath($site.asset('fanzine.webp').link())">
@@ -97,7 +98,12 @@
 			initialized = true;
 			observer.disconnect();
 
-			// Dynamically load the applause-button module from CDN by injecting a module script
+			// Dynamically load the applause-button CSS and module from CDN when scrolled into view
+			const css = document.createElement('link');
+			css.rel = 'stylesheet';
+			css.href = 'https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.css';
+			document.head.appendChild(css);
+
 			await new Promise((resolve, reject) => {
 				const s = document.createElement('script');
 				s.type = 'module';
