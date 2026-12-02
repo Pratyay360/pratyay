@@ -27,9 +27,19 @@ jobs:
           path: |
             /root/.local/share/mise/installs
             /root/.local/share/mise/cache
-          key: mise-${{ runner.os }}
+            /root/.cache/mise
+          key: mise-${{ runner.os }}-${{ hashFiles('mise.toml') }}
           restore-keys: |
-            mise-${{ runner.os }}
+            mise-${{ runner.os }}-
+      - name: cache bun dependencies
+        uses: actions/cache@main
+        with:
+          path: |
+            /root/.bun/install/cache
+            node_modules
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock', 'package.json') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
       - name: Install dependencies
         shell: bash
         run: |

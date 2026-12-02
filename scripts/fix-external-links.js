@@ -25,19 +25,35 @@ function decodeHtmlEntities(str) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'");
+    .replace(/&#39;|&#x27;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)));
+}
+
+function toAbsoluteUrl(pathOrUrl) {
+  if (!pathOrUrl) return null;
+  try {
+    const resolved = new URL(pathOrUrl.trim(), SITE_URL);
+    if (resolved.protocol !== "http:" && resolved.protocol !== "https:") return null;
+    return resolved.href;
+  } catch {
+    return null;
+  }
 }
 
 function generateBreadcrumbs(urlPath, pageTitle) {
   const parts = urlPath.replace(/^\/|\/$/g, "").split("/").filter(Boolean);
   if (parts.length === 0) return null;
 
+  const homeUrl = toAbsoluteUrl("/");
+  if (!homeUrl) return null;
+
   const items = [
     {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": `${SITE_URL}/`
+      "item": homeUrl
     }
   ];
 
@@ -54,12 +70,21 @@ function generateBreadcrumbs(urlPath, pageTitle) {
     else if (segment === "contactme") name = "Contact";
     else if (isLast && pageTitle) name = pageTitle;
 
-    items.push({
+    const listItem = {
       "@type": "ListItem",
       "position": i + 2,
-      "name": name,
-      "item": `${SITE_URL}${currentPath}/`
-    });
+      "name": name
+    };
+
+    // Google's Breadcrumb spec treats "item" as optional on the final ListItem
+    // (defaulting to the containing page URL) and validates intermediate "item" URLs.
+    if (!isLast) {
+      const itemUrl = toAbsoluteUrl(`${currentPath}/`);
+      if (!itemUrl) return null;
+      listItem.item = itemUrl;
+    }
+
+    items.push(listItem);
   }
 
   return {
@@ -108,7 +133,7 @@ for (const file of walk("public")) {
   const description = descMatch ? decodeHtmlEntities(descMatch[1].trim()) : "";
 
   const canonicalMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["'](.*?)["']/i);
-  const canonicalUrl = canonicalMatch ? canonicalMatch[1].trim() : `${SITE_URL}${urlPath}`;
+  const canonicalUrl = toAbsoluteUrl(canonicalMatch ? canonicalMatch[1] : urlPath) || `${SITE_URL}${urlPath}`;
 
   const isNoindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html);
 
@@ -176,6 +201,18 @@ for (const file of walk("public")) {
 
   // Remove any previously injected SEO JSON-LD to prevent duplication on multiple runs
   html = html.replace(/\s*<!-- INJECTED_SEO_JSON_LD -->[\s\S]*?<!-- \/INJECTED_SEO_JSON_LD -->/g, "");
+  html = html.replace(/\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (match, jsonText) => {
+    try {
+      const parsed = JSON.parse(jsonText);
+      const type = parsed && parsed["@type"];
+      if (type === "BreadcrumbList" || type === "BlogPosting" || type === "Article") {
+        return "";
+      }
+    } catch {
+      // Leave unrelated or malformed non-injected scripts untouched
+    }
+    return match;
+  });
 
   // Inject JSON-LD before </head> if any snippets exist
   if (jsonLdSnippets.length > 0) {
