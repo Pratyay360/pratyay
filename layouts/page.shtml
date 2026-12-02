@@ -29,7 +29,7 @@
 				<ul class="tags">
 					<li><span class="tag">tags:</span></li>
 					<ctx :loop="$page.tags">
-						<li><span class="tag" :text="$loop.it"></span></li>
+						<li><a href="$site.page('tags').link().suffix('?tag=', $loop.it)" :text="$loop.it"></a></li>
 					</ctx>
 				</ul>
 			</ctx>

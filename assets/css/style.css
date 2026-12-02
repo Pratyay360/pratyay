@@ -30,7 +30,7 @@
 }
 
 /* Tag chips as plain (non-linked) spans; duckquill only styles <a> chips */
-.tags li .tag {
+.tags li > .tag {
 	display: inline-block;
 	box-shadow: var(--edge-highlight);
 	border-radius: 999px;
@@ -273,4 +273,30 @@ a {
 #site-footer .link:active {
 	background-color: var(--accent-color);
 	color: #fff;
+}
+
+/* Tags index page */
+#tag-list {
+	margin-block-end: 2rem;
+}
+
+#tag-list a:hover,
+#tag-list a:hover .count {
+	color: var(--accent-text);
+}
+
+#tag-list a.active,
+#tag-list a.active:hover {
+	background-color: var(--accent-color);
+	color: var(--contrast-color);
+}
+
+#tag-list a.active .count,
+#tag-list a.active:hover .count {
+	background-color: rgb(0 0 0 / 0.15);
+	color: var(--contrast-color);
+}
+
+#article-list article[hidden] {
+	display: none;
 }

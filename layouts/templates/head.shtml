@@ -16,10 +16,10 @@
 	<meta name="ahrefs-site-verification" content="d3773a4e761cae81cfc313a1f250e863c527544e86f99edc96fd82d01cceb2cb">
 	<meta property="og:description" content="$page.description.len().gt(0).then($page.description, 'Personal blog and technical guides by Pratyay Mustafi covering Linux, dotfiles, containerization, Tauri, and open source development.')">
 	<meta property="og:url" content="$site.host_url.addPath($page.link())">
-	<ctx :if="$page.isSection().or($page.link().eql('/about/')).or($page.link().eql('/contactme/')).or($page.link().eql('/privacy/')).or($page.link().eql('/search/')).or($page.link().eql('/sitemap/')).or($page.link().eql('/404/'))">
+	<ctx :if="$page.isSection().or($page.link().eql('/about/')).or($page.link().eql('/contactme/')).or($page.link().eql('/privacy/')).or($page.link().eql('/search/')).or($page.link().eql('/sitemap/')).or($page.link().eql('/tags/')).or($page.link().eql('/404/'))">
 		<meta property="og:type" content="website">
 	</ctx>
-	<ctx :if="$page.isSection().or($page.link().eql('/about/')).or($page.link().eql('/contactme/')).or($page.link().eql('/privacy/')).or($page.link().eql('/search/')).or($page.link().eql('/sitemap/')).or($page.link().eql('/404/')).not()">
+	<ctx :if="$page.isSection().or($page.link().eql('/about/')).or($page.link().eql('/contactme/')).or($page.link().eql('/privacy/')).or($page.link().eql('/search/')).or($page.link().eql('/sitemap/')).or($page.link().eql('/tags/')).or($page.link().eql('/404/')).not()">
 		<meta property="og:type" content="article">
 		<meta property="article:published_time" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
 		<meta property="article:modified_time" content="$page.date.format('2006-01-02T15:04:05Z07:00')">

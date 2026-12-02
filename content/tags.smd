@@ -1,0 +1,9 @@
+---
+.title = "Tags",
+.date = .date("2026-12-02T00:00:00"),
+.authors = ["Pratyay Mustafi"],
+.layout = "tags.shtml",
+.description = "Browse all tags and topics across blog posts, devlog entries, and notes on Pratyay Mustafi.",
+---
+
+Browse posts by topic. Select a tag below to filter matching entries.

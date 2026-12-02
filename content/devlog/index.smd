@@ -2,5 +2,5 @@
 .title = "Devlog",
 .description = "Development log entries, packaging scripts, and technical experiments by Pratyay Mustafi.",
 .date = .date("2026-01-01T00:00:00"),
-.layout = "devlog-archive.shtml",
+.layout = "blog.shtml",
 ---
