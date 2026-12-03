@@ -7,7 +7,7 @@
 			</ctx>
 			<p>
 				<small>
-					<time datetime="$page.date.format('2006-01-02')" itemprop="datePublished">
+					<time datetime="$page.date.format('2006-01-02')" rel="datePublished">
 						<span :text="$page.date.format('January 02, 2006')"></span>
 					</time>
 					<span class="view-counter" data-view-counter data-path="$page.link()" title="Page views" hidden>
@@ -16,15 +16,15 @@
 					</span>
 				</small>
 			</p>
-			<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
-				<span itemprop="name">Pratyay Mustafi</span>
-				<link itemprop="url" href="$site.host_url">
+			<div rel="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+				<span rel="name">Pratyay Mustafi</span>
+				<link rel="url" href="$site.host_url">
 			</div>
-			<meta itemprop="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
-			<meta itemprop="description" content="$page.description">
-			<meta itemprop="inLanguage" content="en-US">
-			<link itemprop="mainEntityOfPage" href="$site.host_url.addPath($page.link())">
-			<h1 :text="$page.title" itemprop="headline"></h1>
+			<meta rel="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
+			<meta rel="description" content="$page.description">
+			<meta rel="inLanguage" content="en-US">
+			<link href="$site.host_url.addPath($page.link())">
+			<h1 :text="$page.title" rel="headline"></h1>
 			<ctx :if="$page.tags.empty.not()">
 				<ul class="tags">
 					<li><span class="tag">tags:</span></li>
@@ -50,7 +50,7 @@
 			<a id="go-to-top" href="#top" title="Go to Top" aria-label="Go to Top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
 		</div>
 
-		<div class="post" itemprop="text" :html="$page.content()"></div>
+		<div class="post" :html="$page.content()"></div>
 	</article>
 
 	<ctx :if="$page.footnotes?()">

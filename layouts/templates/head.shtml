@@ -92,7 +92,7 @@
 	<meta name="theme-color" content="#9e4500">
 	<meta name="theme-color" content="#ffa348" media="(prefers-color-scheme: dark)">
 	<meta name="color-scheme" content="light dark">
-	<style type="text/css">
+	<style>
 		:root {
 			--accent-color: var(--bg-color);
 		}
@@ -124,8 +124,6 @@
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
 	<link rel="alternate" type="application/rss+xml" title="All posts" href="$site.index().alternative('rss').link()">
-	<link rel="me" href="https://mastodon.social/@realPratyay">
-	<link rel="me" href="https://github.com/Pratyay360">
 	<script type="module" src="$site.asset('js/theme-switcher.js').link()"></script>
 	<script type="module" src="$site.asset('js/closable.js').link()"></script>
 	<ctx :if="$page.custom.get?('math')">
