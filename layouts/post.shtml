@@ -4,7 +4,7 @@
 		<div id="heading">
 			<p>
 				<small>
-					<time class="dt-published" datetime="$page.date.format('2006-01-02')" rel="datePublished">Published on
+					<time class="dt-published" datetime="$page.date.format('2006-01-02')" itemprop="datePublished">Published on
 						<span :text="$page.date.format('January 02, 2006')"></span></time>
 					<span class="view-counter" data-view-counter data-path="$page.link()" title="Page views" hidden>
 						<span data-views>0</span>
@@ -13,22 +13,22 @@
 				</small>
 			</p>
 
-			<div rel="author" itemscope itemtype="https://schema.org/Person" style="display:none">
-				<span rel="name">Pratyay Mustafi</span>
-				<link rel="url" href="$site.host_url">
+			<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+				<span itemprop="name">Pratyay Mustafi</span>
+				<link itemprop="url" href="$site.host_url">
 			</div>
-			<div rel="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
-				<span rel="name">Pratyay Mustafi</span>
-				<link rel="url" href="$site.host_url">
-				<link rel="image" href="$site.host_url.addPath($site.asset('fanzine.webp').link())">
+			<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
+				<span itemprop="name">Pratyay Mustafi</span>
+				<link itemprop="url" href="$site.host_url">
+				<link itemprop="image" href="$site.host_url.addPath($site.asset('fanzine.webp').link())">
 			</div>
-			<meta rel="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
-			<meta rel="description" content="$page.description">
-			<meta rel="inLanguage" content="en-US">
-			<link rel="mainEntityOfPage" href="$site.host_url.addPath($page.link())">
-			<link class="u-url" href="$site.host_url.addPath($page.link())">
-			<meta rel="image" content="$site.host_url.addPath($site.asset('fanzine.webp').link())">
-			<h1 class="p-name" :text="$page.title" rel="headline"></h1>
+			<meta itemprop="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
+			<meta itemprop="description" content="$page.description">
+			<meta itemprop="inLanguage" content="en-US">
+			<link itemprop="mainEntityOfPage" href="$site.host_url.addPath($page.link())">
+			<link class="u-url" itemprop="url" href="$site.host_url.addPath($page.link())">
+			<meta itemprop="image" content="$site.host_url.addPath($site.asset('fanzine.webp').link())">
+			<h1 class="p-name" :text="$page.title" itemprop="headline"></h1>
 			<ctx :if="$page.tags.empty.not()">
 				<ul class="tags">
 					<li><span class="tag">tags:</span></li>
@@ -55,7 +55,7 @@
 			<a id="share" href="$site.host_url.addPath($page.link()).prefix('https://shareopenly.org/share/?url=')" title="Share" aria-label="Share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></a>
 		</div>
 
-		<div class="e-content" rel="articleBody" :html="$page.content()"></div>
+		<div class="e-content" itemprop="articleBody" :html="$page.content()"></div>
 	</article>
 
 	<nav id="post-nav" aria-label="Post navigation">

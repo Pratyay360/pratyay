@@ -5,12 +5,12 @@ const SITE_URL = "https://www.pratyay.online";
 const AUTHOR_NAME = "Pratyay Mustafi";
 const LOGO_URL = `${SITE_URL}/fanzine.webp`;
 
-function walk(dir, files = []) {
+function walk(dir, ext = ".html", files = []) {
   if (!fs.existsSync(dir)) return files;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full, files);
-    else if (entry.name.endsWith(".html")) files.push(full);
+    if (entry.isDirectory()) walk(full, ext, files);
+    else if (entry.name.endsWith(ext)) files.push(full);
   }
   return files;
 }
@@ -28,6 +28,60 @@ function decodeHtmlEntities(str) {
     .replace(/&#39;|&#x27;|&apos;/gi, "'")
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)));
+}
+
+const XML_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+};
+
+function decodeXmlEntities(str) {
+  return str.replace(/&(amp|lt|gt|quot|apos);|&#(\d+);|&#x([0-9a-f]+);/gi, (match, named, dec, hex) => {
+    if (named) return XML_ENTITIES[named.toLowerCase()] ?? match;
+    if (dec) return String.fromCodePoint(Number(dec));
+    return String.fromCodePoint(Number.parseInt(hex, 16));
+  });
+}
+
+function encodeXmlEntities(str) {
+  return str.replace(/[&<>"']/g, (ch) => {
+    switch (ch) {
+      case "&": return "&amp;";
+      case "<": return "&lt;";
+      case ">": return "&gt;";
+      case '"': return "&quot;";
+      case "'": return "&apos;";
+      default: return ch;
+    }
+  });
+}
+
+/**
+ * Unwraps <figure> elements nested inside <p> tags (emitted by Zine for SuperMD images)
+ * so HTML5 parsers do not implicitly close <p> and leave stray </p> end tags.
+ */
+function unwrapFigureParagraphs(html) {
+  let result = html;
+  let prev;
+  do {
+    prev = result;
+    result = result.replace(/(<p(?:\s[^>]*)?>)((?:(?!<\/?p(?:\s|>))[\s\S])*?)<\/p>/gi, (match, openTag, inner) => {
+      const figMatch = inner.match(/^([\s\S]*?)(<figure\b[^>]*>[\s\S]*?<\/figure>)([\s\S]*)$/i);
+      if (!figMatch) return match;
+      const before = figMatch[1].trim();
+      const figure = figMatch[2];
+      const after = figMatch[3].trim();
+      const parts = [];
+      if (before) parts.push(`${openTag}${before}</p>`);
+      parts.push(figure);
+      if (after) parts.push(`${openTag}${after}</p>`);
+      return parts.join("");
+    });
+  } while (result !== prev);
+  return result;
 }
 
 function toAbsoluteUrl(pathOrUrl) {
@@ -95,11 +149,14 @@ function generateBreadcrumbs(urlPath, pageTitle) {
 }
 
 let count = 0;
-for (const file of walk("public")) {
+for (const file of walk("public", ".html")) {
   count++;
   let html = fs.readFileSync(file, "utf8");
   const relPath = path.relative("public", file);
   const urlPath = "/" + relPath.replace(/index\.html$/, "").replace(/\\/g, "/");
+
+  // 0. Unwrap <figure> elements nested inside <p> tags
+  html = unwrapFigureParagraphs(html);
 
   // 1. Fix external links with rel="noopener noreferrer"
   html = html.replace(/<a\b([^>]*?)>/g, (match, attrs) => {
@@ -226,4 +283,19 @@ for (const file of walk("public")) {
   fs.writeFileSync(file, html);
 }
 
-console.log(`SEO Enhancement & External Link Audit: Processed ${count} HTML files in public/.`);
+let rssCount = 0;
+for (const xmlFile of walk("public", ".xml")) {
+  const xml = fs.readFileSync(xmlFile, "utf8");
+  if (!/<rss\b/i.test(xml)) continue;
+  const fixedXml = xml.replace(/<description>([\s\S]*?)<\/description>/gi, (_, inner) => {
+    const decoded = decodeXmlEntities(inner);
+    const unwrapped = unwrapFigureParagraphs(decoded);
+    return `<description>${encodeXmlEntities(unwrapped)}</description>`;
+  });
+  if (fixedXml !== xml) {
+    fs.writeFileSync(xmlFile, fixedXml);
+  }
+  rssCount++;
+}
+
+console.log(`SEO Enhancement & External Link Audit: Processed ${count} HTML files and ${rssCount} RSS XML files in public/.`);

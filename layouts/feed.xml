@@ -11,7 +11,7 @@
 <item>
 <title :text="$loop.it.title"></title>
 <pubDate :text="$loop.it.date.formatHTTP()"></pubDate>
-<author>Pratyay Mustafi</author>
+<author>pratyaymustafi@outlook.com (Pratyay Mustafi)</author>
 <link :text="$site.host_url.addPath($loop.it.link())"></link>
 <guid :text="$site.host_url.addPath($loop.it.link())"></guid>
 <description :text="$loop.it.content()"></description>
