@@ -44,8 +44,8 @@
 
 			for (const article of articles) {
 				const rawTags = Array.from(article.querySelectorAll(".tags a"))
-					.map((a) => a.textContent.trim())
-					.filter(Boolean);
+				.map((a) => a.textContent.trim())
+				.filter(Boolean);
 				const seenForArticle = new Set();
 				const normalizedList = [];
 				for (const raw of rawTags) {
@@ -133,74 +133,74 @@
 						e.preventDefault();
 						setTag("");
 					});
-					small.appendChild(reset);
-				}
-				summary.appendChild(small);
+				small.appendChild(reset);
+			}
+			summary.appendChild(small);
+		}
+
+		function applyFilter(rawTag) {
+			const key = rawTag.toLowerCase();
+			const activeEntry = key ? tagMap.get(key) : null;
+			let visibleCount = 0;
+
+			for (const [k, a] of chipByKey) {
+				const isActive = Boolean(key && k === key);
+				a.classList.toggle("active", isActive);
+				if (isActive) a.setAttribute("aria-current", "true");
+				else a.removeAttribute("aria-current");
 			}
 
-			function applyFilter(rawTag) {
-				const key = rawTag.toLowerCase();
-				const activeEntry = key ? tagMap.get(key) : null;
-				let visibleCount = 0;
-
-				for (const [k, a] of chipByKey) {
-					const isActive = Boolean(key && k === key);
-					a.classList.toggle("active", isActive);
-					if (isActive) a.setAttribute("aria-current", "true");
-					else a.removeAttribute("aria-current");
-				}
-
-				for (const article of articles) {
-					const tags = articleTagsMap.get(article);
-					const show = !key || (tags && tags.has(key));
-					article.hidden = !show;
-					if (show) visibleCount += 1;
-				}
-
-				if (heading) {
-					heading.textContent = activeEntry
-						? `Posts tagged ${activeEntry.label}`
-						: rawTag
-							? `Posts tagged ${rawTag}`
-							: "Tagged posts";
-				}
-				renderSummary(activeEntry, rawTag, visibleCount);
+			for (const article of articles) {
+				const tags = articleTagsMap.get(article);
+				const show = !key || (tags && tags.has(key));
+				article.hidden = !show;
+				if (show) visibleCount += 1;
 			}
 
-			function setTag(label) {
-				const currentKey = getQueryTag().toLowerCase();
-				const nextKey = label.toLowerCase();
-				const target = nextKey && nextKey !== currentKey ? label : "";
-				const nextUrl = target
-					? `${window.location.pathname}?tag=${encodeURIComponent(target)}`
-					: window.location.pathname;
-				if (window.location.pathname + window.location.search !== nextUrl) {
-					history.pushState({ tag: target }, "", nextUrl);
-				}
-				applyFilter(target);
+			if (heading) {
+				heading.textContent = activeEntry
+				? `Posts tagged ${activeEntry.label}`
+				: rawTag
+				? `Posts tagged ${rawTag}`
+				: "Tagged posts";
 			}
+			renderSummary(activeEntry, rawTag, visibleCount);
+		}
 
-			tagList.addEventListener("click", (e) => {
-				const link = e.target.closest("a[data-tag-key]");
-				if (!link) return;
-				e.preventDefault();
-				const entry = tagMap.get(link.dataset.tagKey);
-				setTag(entry ? entry.label : "");
-			});
+		function setTag(label) {
+			const currentKey = getQueryTag().toLowerCase();
+			const nextKey = label.toLowerCase();
+			const target = nextKey && nextKey !== currentKey ? label : "";
+			const nextUrl = target
+			? `${window.location.pathname}?tag=${encodeURIComponent(target)}`
+			: window.location.pathname;
+			if (window.location.pathname + window.location.search !== nextUrl) {
+				history.pushState({ tag: target }, "", nextUrl);
+			}
+			applyFilter(target);
+		}
 
-			document.getElementById("article-list")?.addEventListener("click", (e) => {
-				const link = e.target.closest(".tags a");
-				if (!link) return;
-				e.preventDefault();
-				const label = link.textContent.trim();
-				const currentKey = getQueryTag().toLowerCase();
-				if (label.toLowerCase() === currentKey) return;
-				setTag(label);
-				tagList.scrollIntoView({ behavior: "smooth", block: "nearest" });
-			});
+		tagList.addEventListener("click", (e) => {
+			const link = e.target.closest("a[data-tag-key]");
+			if (!link) return;
+			e.preventDefault();
+			const entry = tagMap.get(link.dataset.tagKey);
+			setTag(entry ? entry.label : "");
+		});
 
-			window.addEventListener("popstate", () => applyFilter(getQueryTag()));
-			applyFilter(getQueryTag());
-		})();
+	document.getElementById("article-list")?.addEventListener("click", (e) => {
+		const link = e.target.closest(".tags a");
+		if (!link) return;
+		e.preventDefault();
+		const label = link.textContent.trim();
+		const currentKey = getQueryTag().toLowerCase();
+		if (label.toLowerCase() === currentKey) return;
+		setTag(label);
+		tagList.scrollIntoView({ behavior: "smooth", block: "nearest" });
+	});
+
+window.addEventListener("popstate", () => applyFilter(getQueryTag()));
+applyFilter(getQueryTag());
+})();
 	</script>
 </main>

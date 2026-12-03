@@ -5,9 +5,7 @@
 .authors = ["Pratyay Mustafi"],
 .layout = "page.shtml",
 .draft = false,
-.custom = .{
-    .noindex = true,
-},
 ---
 
 Pratyay Mustafi A passionate 
+

@@ -9,35 +9,35 @@
 					<span class="view-counter" data-view-counter data-path="$page.link()" title="Page views" hidden>
 						<span data-views>0</span>
 						<span data-views-label>views</span>
-				</span>
-			</small>
-		</p>
+					</span>
+				</small>
+			</p>
 
-		<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
-			<span itemprop="name">Pratyay Mustafi</span>
-			<link itemprop="url" href="$site.host_url">
+			<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+				<span itemprop="name">Pratyay Mustafi</span>
+				<link itemprop="url" href="$site.host_url">
+			</div>
+			<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
+				<span itemprop="name">Pratyay Mustafi</span>
+				<link itemprop="url" href="$site.host_url">
+				<link itemprop="image" href="$site.host_url.addPath($site.asset('fanzine.webp').link())">
+			</div>
+			<meta itemprop="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
+			<meta itemprop="description" content="$page.description">
+			<meta itemprop="inLanguage" content="en-US">
+			<link itemprop="mainEntityOfPage" href="$site.host_url.addPath($page.link())">
+			<link class="u-url" href="$site.host_url.addPath($page.link())">
+			<meta itemprop="image" content="$site.host_url.addPath($site.asset('fanzine.webp').link())">
+			<h1 class="p-name" :text="$page.title" itemprop="headline"></h1>
+			<ctx :if="$page.tags.empty.not()">
+				<ul class="tags">
+					<li><span class="tag">tags:</span></li>
+					<ctx :loop="$page.tags">
+						<li><a href="$site.page('tags').link().suffix('?tag=', $loop.it)" :text="$loop.it"></a></li>
+					</ctx>
+				</ul>
+			</ctx>
 		</div>
-		<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
-			<span itemprop="name">Pratyay Mustafi</span>
-			<link itemprop="url" href="$site.host_url">
-			<link itemprop="image" href="$site.host_url.addPath($site.asset('fanzine.webp').link())">
-		</div>
-		<meta itemprop="dateModified" content="$page.date.format('2006-01-02T15:04:05Z07:00')">
-		<meta itemprop="description" content="$page.description">
-		<meta itemprop="inLanguage" content="en-US">
-		<link itemprop="mainEntityOfPage" href="$site.host_url.addPath($page.link())">
-		<link class="u-url" href="$site.host_url.addPath($page.link())">
-		<meta itemprop="image" content="$site.host_url.addPath($site.asset('fanzine.webp').link())">
-		<h1 class="p-name" :text="$page.title" itemprop="headline"></h1>
-		<ctx :if="$page.tags.empty.not()">
-			<ul class="tags">
-				<li><span class="tag">tags:</span></li>
-				<ctx :loop="$page.tags">
-					<li><a href="$site.page('tags').link().suffix('?tag=', $loop.it)" :text="$loop.it"></a></li>
-				</ctx>
-			</ul>
-		</ctx>
-	</div>
 
 		<div id="buttons-container">
 			<ctx :if="$page.custom.get?('toc')">
@@ -113,16 +113,16 @@
 				document.head.appendChild(s);
 			});
 
-			const button = document.createElement("applause-button");
-			button.setAttribute("color", "#d9770689"); // amber
-			button.setAttribute("multiclap", "");
-			button.style.margin = "2rem auto";
-			button.style.display = "block";
+		const button = document.createElement("applause-button");
+		button.setAttribute("color", "#d9770689"); // amber
+		button.setAttribute("multiclap", "");
+		button.style.margin = "2rem auto";
+		button.style.display = "block";
 
-			root.appendChild(button);
-		});
+		root.appendChild(button);
+	});
 
-	observer.observe(root);
+observer.observe(root);
 	</script>
 
 	<div id="comments"></div>

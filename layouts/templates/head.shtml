@@ -43,51 +43,51 @@
 	<meta name="twitter:image" content="$site.host_url.addPath($site.asset('fanzine.webp').link())">
 	<meta name="twitter:image:alt" content="Pratyay writes cover art">
 	<ctx :if="$page.link().eql('/404/').not()">
-	<script type="application/ld+json">
-	{
-		"@context": "https://schema.org",
-		"@type": "WebSite",
-		"@id": "https://www.pratyay.online/#website",
-		"url": "https://www.pratyay.online/",
-		"name": "Pratyay Mustafi",
-		"description": "Personal blog and technical guides by Pratyay Mustafi covering Linux, dotfiles, containers, and open-source software.",
-		"publisher": {
-			"@type": "Person",
-			"@id": "https://www.pratyay.online/#person",
-			"name": "Pratyay Mustafi",
-			"url": "https://www.pratyay.online/",
-			"image": "https://www.pratyay.online/fanzine.webp",
-			"description": "Software developer, Linux enthusiast, and open source contributor.",
-			"jobTitle": "Software Developer",
-			"sameAs": [
-				"https://github.com/Pratyay360",
-				"https://gitlab.com/pratyay360",
-				"https://codeberg.org/pratyay360",
-				"https://www.linkedin.com/in/pratyay360",
-				"https://mastodon.social/@realPratyay",
-				"https://x.com/realpratyay",
-				"https://bsky.app/profile/pratyaymustafi.bsky.social",
-				"https://www.instagram.com/realpratyay",
-				"https://www.facebook.com/realpratyay",
-				"https://buymeacoffee.com/Pratyay360"
-			],
-			"knowsAbout": [
-				"Linux",
-				"Dotfiles",
-				"Containerization",
-				"Tauri",
-				"Open Source Software",
-				"System Administration"
-			]
-		},
-		"potentialAction": {
-			"@type": "SearchAction",
-			"target": "https://www.pratyay.online/search/?q={search_term_string}",
-			"query-input": "required name=search_term_string"
-		},
-		"inLanguage": "en-US"
-	}
-	</script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"@id": "https://www.pratyay.online/#website",
+				"url": "https://www.pratyay.online/",
+				"name": "Pratyay Mustafi",
+				"description": "Personal blog and technical guides by Pratyay Mustafi covering Linux, dotfiles, containers, and open-source software.",
+				"publisher": {
+					"@type": "Person",
+					"@id": "https://www.pratyay.online/#person",
+					"name": "Pratyay Mustafi",
+					"url": "https://www.pratyay.online/",
+					"image": "https://www.pratyay.online/fanzine.webp",
+					"description": "Software developer, Linux enthusiast, and open source contributor.",
+					"jobTitle": "Software Developer",
+					"sameAs": [
+						"https://github.com/Pratyay360",
+						"https://gitlab.com/pratyay360",
+						"https://codeberg.org/pratyay360",
+						"https://www.linkedin.com/in/pratyay360",
+						"https://mastodon.social/@realPratyay",
+						"https://x.com/realpratyay",
+						"https://bsky.app/profile/pratyaymustafi.bsky.social",
+						"https://www.instagram.com/realpratyay",
+						"https://www.facebook.com/realpratyay",
+						"https://buymeacoffee.com/Pratyay360"
+					],
+					"knowsAbout": [
+						"Linux",
+						"Dotfiles",
+						"Containerization",
+						"Tauri",
+						"Open Source Software",
+						"System Administration"
+					]
+				},
+				"potentialAction": {
+					"@type": "SearchAction",
+					"target": "https://www.pratyay.online/search/?q={search_term_string}",
+					"query-input": "required name=search_term_string"
+				},
+				"inLanguage": "en-US"
+			}
+		</script>
 	</ctx>
 	<meta name="theme-color" content="#9e4500">
 	<meta name="theme-color" content="#ffa348" media="(prefers-color-scheme: dark)">
@@ -102,9 +102,9 @@
 		@media (prefers-color-scheme: dark) {
 			:root:not([data-theme="light"]) {
 				--accent-color: #ffa348;
+			}
 		}
-	}
-</style>
+	</style>
 	<link rel="icon" type="image/x-icon" href="$site.asset('favicon.ico').link()">
 	<link rel="manifest" href="/manifest.json">
 	<ctx :if="$site.page('').isCurrent()">
