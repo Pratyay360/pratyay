@@ -1,0 +1,18 @@
+{
+  "name": "Pratyay Mustafi",
+  "short_name": "Pratyay",
+  "description": "Personal blog and technical guides on Linux, dotfiles, containers, and open-source software.",
+  "start_url": "https://www.pratyay.online/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en-US",
+  "background_color": "#1a1a1a",
+  "theme_color": "#9e4500",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

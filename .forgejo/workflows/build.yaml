@@ -1,0 +1,40 @@
+name: Deploy the website to Codeberg Pages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: codeberg-medium-lazy
+    container:
+      image: ghcr.io/jdx/mise:latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          mise deps
+          mise run fetch
+          mise run build
+          mise run deploy
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+
+
+      - uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: "https://${{ forge.repository_owner }}.codeberg.page/pratyay"
+          token: ${{ forge.token }}
+          source: public
