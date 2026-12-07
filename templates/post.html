@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set date_format = <translate key="date_format" default="%B %d, %Y" language_strings /> -%}
+
+{%- if page?.extra?.toc_ordered or section?.extra?.toc_ordered or config.extra?.toc_ordered -%}
+	{%- set list_element = "ol" -%}
+{%- else -%}
+	{%- set list_element = "ul" -%}
+{%- endif -%}
+
+<article itemscope itemtype="https://schema.org/BlogPosting" class="h-entry">
+	{%- if page?.extra?.banner -%}
+		<div id="banner-container">
+			<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{{ current_url ~ page.extra.banner }}" {% if config.markdown?.lazy_async_image %}decoding="async" loading="lazy"{% endif %} />
+		</div>
+	{%- endif -%}
+
+	<div id="heading">
+		{%- if page.date -%}
+			<p>
+				<small>
+					<time class="dt-published" datetime="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S') }}" itemprop="datePublished">
+						{{- <translate key="published" default="Published on" language_strings /> }}
+						{{ page.date | date(format=date_format) -}}
+					</time>
+					{%- if page.updated -%}
+						<span> {{ config.extra?.separator | default(value="•") }} </span>
+						<time datetime="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%S') }}">
+							{{- <translate key="updated" default="Updated on" language_strings /> }}
+							{{ page.updated | date(format=date_format) -}}
+						</time>
+					{%- endif -%}
+					<span class="view-counter" data-view-counter data-path="{{ current_path }}" title="Page views" hidden>
+						<span data-views>0</span>
+						<span data-views-label>views</span>
+					</span>
+				</small>
+			</p>
+		{%- endif -%}
+
+		<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+			<span itemprop="name">Pratyay Mustafi</span>
+			<link itemprop="url" href="{{ config.base_url }}" />
+		</div>
+		<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
+			<span itemprop="name">Pratyay Mustafi</span>
+			<link itemprop="url" href="{{ config.base_url }}" />
+			<link itemprop="image" href="{{ get_url(path='fanzine.webp') | safe }}" />
+		</div>
+		{%- if page.updated %}
+			<meta itemprop="dateModified" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%SZ') }}" />
+		{%- elif page.date %}
+			<meta itemprop="dateModified" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ') }}" />
+		{%- endif %}
+		{%- if page.description %}
+			<meta itemprop="description" content="{{ page.description }}" />
+		{%- endif %}
+		<meta itemprop="inLanguage" content="en-US" />
+		<link itemprop="mainEntityOfPage" href="{{ page.permalink | safe }}" />
+		<link class="u-url" itemprop="url" href="{{ page.permalink | safe }}" />
+		<meta itemprop="image" content="{{ get_url(path='fanzine.webp') | safe }}" />
+
+		<h1 class="p-name" itemprop="headline">{{ page.title }}</h1>
+
+		{%- if page.authors or config.extra?.show_reading_time -%}
+			<p>
+				<small>
+					{%- if page.authors -%}
+						<span>{% include "partials/authors.html" -%}</span>
+						{%- if config.extra?.show_reading_time -%}
+							<span> {{ config.extra?.separator | default(value="•") }} </span>
+						{%- endif -%}
+					{%- endif -%}
+
+					{%- if config.extra?.show_reading_time -%}
+						<span>{{ <translate key="minutes_read" number={page.reading_time} default="$NUMBER minute read" language_strings /> }}</span>
+					{%- endif -%}
+				</small>
+			</p>
+		{%- endif -%}
+
+		{%- if page?.taxonomies -%}
+			{%- for name, taxon in page.taxonomies %}
+				<ul class="tags">
+					<li><a class="tag" href="{{- get_url(path=name, lang=lang) -}}">{{ <translate key={name} default={name} language_strings /> }}:</a></li>
+					{%- for item in taxon -%}
+						<li><a class="tag" href="{{ get_taxonomy_url(kind=name, term=item, lang=lang) }}">{{ item }}</a></li>
+					{%- endfor %}
+				</ul>
+				<br />
+			{%- endfor -%}
+		{%- endif %}
+	</div>
+
+	<div id="buttons-container">
+		{%- if page.toc | length > 0 -%}
+			<details id="toc" class="closable">
+				<summary title="{{ <translate key='table_of_contents' default='Table of Contents' language_strings /> }}"><i class="icon"></i></summary>
+				<div>
+					<strong class="title">{{ <translate key="table_of_contents" default="Table of Contents" language_strings /> }}</strong>
+					<div>
+						<{{ list_element }}>
+							{%- for h1 in page.toc -%}
+								<li>
+									<a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+									{%- if h1.children -%}
+										<{{ list_element }}>
+											{%- for h2 in h1.children -%}
+												<li>
+													<a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+												</li>
+											{%- endfor -%}
+										</{{ list_element }}>
+									{%- endif -%}
+								</li>
+							{%- endfor -%}
+						</{{ list_element }}>
+					</div>
+				</div>
+			</details>
+		{%- endif -%}
+		<a id="go-to-top" href="#top" title="{{ <translate key='go_to_top' default='Go to Top' language_strings /> }}"><i class="icon"></i></a>
+		{%- if config.extra?.show_share_button -%}
+			<a id="share" href="https://shareopenly.org/share/?url={{ page.permalink }}{% if page.description %}&text={{ page.description | urlencode }}{% endif %}" {% if rel_attributes %}rel="{{ rel_attributes }}"{% endif %} title="{{ <translate key='share' default='Share' language_strings /> }}"><i class="icon"></i></a>
+		{%- endif -%}
+	</div>
+
+	{%- include "partials/statements.html" -%}
+
+	{%- if page?.extra?.toc_inline -%}
+		{%- include "partials/toc.html" -%}
+	{%- elif config.extra?.toc_inline -%}
+		{%- include "partials/toc.html" -%}
+	{%- endif -%}
+
+	<div class="e-content" itemprop="articleBody">
+		{{ page.content | safe }}
+	</div>
+</article>
+
+{%- if page?.lower or page?.higher -%}
+	<hr />
+	<nav id="post-nav" aria-label="Post navigation">
+		{%- if page.higher -%}
+			<a class="post-nav-item post-nav-prev" href="{{ page.higher.permalink | safe }}" title="{{ page.higher.title }}">
+				<div class="nav-arrow">{{ <translate key="previous" default="Previous" language_strings /> }}</div>
+				<span class="post-title">{{ page.higher.title }}</span>
+			</a>
+		{%- endif -%}
+		{%- if page.lower -%}
+			<a class="post-nav-item post-nav-next" href="{{ page.lower.permalink | safe }}" title="{{ page.lower.title }}">
+				<div class="nav-arrow">{{ <translate key="next" default="Next" language_strings /> }}</div>
+				<span class="post-title">{{ page.lower.title }}</span>
+			</a>
+		{%- endif -%}
+	</nav>
+
+	<script>
+		document.addEventListener('keydown', (e) => {
+			if (e.target.closest('input, textarea, [contenteditable="true"]')) return;
+			if (e.key === 'ArrowLeft') {
+				const a = document.querySelector('a.post-nav-prev');
+				if (a) window.location.href = a.href;
+			}
+			if (e.key === 'ArrowRight') {
+				const a = document.querySelector('a.post-nav-next');
+				if (a) window.location.href = a.href;
+			}
+		});
+	</script>
+{%- endif -%}
+
+<div id="applause"></div>
+
+<script type="module">
+	let initialized = false;
+	const root = document.getElementById("applause");
+
+	const observer = new IntersectionObserver(async ([entry]) => {
+		if (!entry.isIntersecting || initialized) return;
+		initialized = true;
+		observer.disconnect();
+
+		const css = document.createElement('link');
+		css.rel = 'stylesheet';
+		css.href = 'https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.css';
+		document.head.appendChild(css);
+
+		await new Promise((resolve, reject) => {
+			const s = document.createElement('script');
+			s.type = 'module';
+			s.src = 'https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.js';
+			s.onload = resolve;
+			s.onerror = reject;
+			document.head.appendChild(s);
+		});
+
+		const button = document.createElement("applause-button");
+		button.setAttribute("color", "#d9770689");
+		button.setAttribute("multiclap", "");
+		button.style.margin = "2rem auto";
+		button.style.display = "block";
+
+		root.appendChild(button);
+	});
+
+	observer.observe(root);
+</script>
+
+<div id="comments"></div>
+<div id="newsletter"></div>
+
+<script type="module" async>
+	let initialized = false;
+	const root = document.getElementById("comments");
+
+	const observer = new IntersectionObserver(async ([entry]) => {
+		if (!entry.isIntersecting || initialized) return;
+
+		initialized = true;
+		observer.disconnect();
+
+		const script = document.createElement("script");
+		script.src = "https://giscus.app/client.js";
+		script.async = true;
+		script.crossOrigin = "anonymous";
+
+		script.setAttribute("data-repo", "Pratyay360/blogs_md");
+		script.setAttribute("data-repo-id", "R_kgDOT8dZcw");
+		script.setAttribute("data-category", "Announcements");
+		script.setAttribute("data-category-id", "DIC_kwDOT8dZc84DHjwl");
+		script.setAttribute("data-mapping", "pathname");
+		script.setAttribute("data-strict", "0");
+		script.setAttribute("data-reactions-enabled", "1");
+		script.setAttribute("data-emit-metadata", "1");
+		script.setAttribute("data-input-position", "top");
+		script.setAttribute("data-theme", "gruvbox_dark");
+		script.setAttribute("data-lang", "en");
+		script.setAttribute("data-loading", "lazy");
+		script.setAttribute("crossorigin", "anonymous");
+
+		root.appendChild(script);
+	});
+
+	observer.observe(root);
+</script>
+
+<div class="center">
+	<a href="https://github.com/Pratyay360/blogs_md/issues/1" target="_blank" rel="noopener noreferrer" class="github-subscribe-btn">Subscribe on GitHub</a>
+
+	<script id="diffblog-plugin-script" src="https://diff.blog/static/js/diffblog_plugin_v1.js"></script>
+	<script>
+		DiffBlog("8xkngxztzpa2mjpizgiffb4mvz8xggr3crpoayzak9bniw465p");
+	</script>
+</div>
+{% endblock content %}

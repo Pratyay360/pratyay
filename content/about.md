@@ -1,0 +1,9 @@
++++
+title = "About"
+description = "About Me"
+date = 2026-01-01T00:00:00Z
+authors = ["Pratyay Mustafi"]
+draft = false
++++
+
+Pratyay Mustafi A passionate 

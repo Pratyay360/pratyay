@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>{{ section.title }}</h1>
+	{{ section.content | safe }}
+
+	{%- set blog = get_section(path="blog/_index.md") -%}
+	<section id="latest-posts">
+		<h2>Latest Posts</h2>
+		<div id="article-list">
+			{%- for post in blog.pages %}
+				<article class="h-entry">
+					<a href="{{ post.permalink | safe }}" aria-hidden="true" tabindex="-1"></a>
+					<h3>
+						<a class="u-url p-name" href="{{ post.permalink | safe }}">{{ post.title }}</a>
+					</h3>
+					{%- if post.description %}
+						<p class="p-summary">{{ post.description }}</p>
+					{%- endif %}
+					{%- if post.date %}
+						<div class="details">
+							<small>
+								<time class="dt-published" datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format="%B %d, %Y") }}</time>
+							</small>
+						</div>
+					{%- endif %}
+				</article>
+			{%- endfor %}
+		</div>
+	</section>
+
+	{%- set notes = get_section(path="notes/_index.md") -%}
+	<section id="notes">
+		<h2>Notes</h2>
+		<ul>
+			{%- for note in notes.pages %}
+				<li>
+					{%- if note.date %}
+						<small>
+							<time datetime="{{ note.date | date(format='%Y-%m-%d') }}">{{ note.date | date(format="%B %d, %Y") }}</time>
+						</small>
+					{%- endif %}
+					<a href="{{ note.permalink | safe }}">{{ note.title }}</a>
+				</li>
+			{%- endfor %}
+		</ul>
+	</section>
+{% endblock content %}

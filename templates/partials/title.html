@@ -1,0 +1,29 @@
+{%- if config.title -%}
+	{%- set suffix = config.title | safe -%}
+{%- else -%}
+	{{- throw(message='Title has not been set in zola.toml, Please set one.') -}}
+{%- endif -%}
+{%- set custom_separator = config.extra?.title_separator | default(value="-") -%}
+{%- set separator = " " ~ custom_separator ~ " " -%}
+
+{%- if lang != config.default_language %}
+	{%- set base_path = "/" ~ lang ~ "/" %}
+{%- else -%}
+	{%- set base_path = "/" %}
+{%- endif %}
+
+{%- if current_path and current_path == base_path -%}
+	{{- config.title ~ " | Linux, Dotfiles & Tech Blog" -}}
+{%- elif title is defined and title -%}
+	{{- title ~ separator ~ suffix -}}
+{%- elif section is defined and section.title -%}
+	{{- section.title ~ separator ~ suffix -}}
+{%- elif page is defined and page.title -%}
+	{{- page.title ~ separator ~ suffix -}}
+{%- elif term is defined and term.name -%}
+	{{- "Posts tagged “" ~ term.name ~ "”" ~ separator ~ suffix -}}
+{%- elif taxonomy is defined and taxonomy.name -%}
+	{{- (taxonomy.name | capitalize) ~ separator ~ suffix -}}
+{%- else -%}
+	{{- "Page Not Found" ~ separator ~ suffix -}}
+{%- endif -%}

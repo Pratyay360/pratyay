@@ -1,0 +1,237 @@
+/*
+ * Site-specific styles layered on top of Duckquill's style.css.
+ */
+
+.center {
+	text-align: center;
+}
+
+/* Keyboard focus ring on article cards when tabbing to title link */
+#article-list article:has(h3 a:focus-visible) {
+	animation: focus-in var(--transition);
+	outline: 0.125rem solid var(--accent-color);
+	outline-offset: 0.125rem;
+}
+
+@supports not selector(:focus-visible) {
+	#article-list article:has(h3 a:focus) {
+		animation: focus-in var(--transition);
+		outline: 0.125rem solid var(--accent-color);
+		outline-offset: 0.125rem;
+	}
+}
+
+/* Post prev/next navigation spacing */
+#post-nav:has(a) {
+	margin-block: 2rem 1rem;
+}
+
+/* GoatCounter: invisible tracking pixel + per-page visitor counter */
+.tracking-pixel {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.view-counter {
+	color: var(--fg-muted-4);
+	white-space: nowrap;
+}
+
+.view-counter::before {
+	content: "·";
+	margin-inline: 0.25rem;
+}
+
+.view-counter[hidden] {
+	display: none;
+}
+
+/* Footer widgets (badge wall, carbon badge) */
+.footer-widgets {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	width: 100%;
+}
+
+.footer-buttons {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	margin: 20px 0;
+}
+
+.footer-buttons img {
+	border: none;
+	display: block;
+}
+
+/* Applause button on posts */
+#applause {
+	margin: 2rem 0;
+	text-align: center;
+}
+
+#applause applause-button {
+	display: inline-block;
+	width: 72px;
+	height: 72px;
+	vertical-align: middle;
+}
+
+#applause applause-button .style-root {
+	width: 72px;
+	height: 72px;
+}
+
+#applause applause-button .shockwave {
+	width: 60px;
+	height: 60px;
+}
+
+/* GitHub subscribe button */
+.github-subscribe-btn {
+	display: inline-block;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	padding: 10px 20px;
+	font-size: 16px;
+	border-radius: 8px;
+	background: #0969da;
+	color: #ffffff;
+	border: 1px solid rgba(27, 31, 36, 0.15);
+	box-shadow: none;
+	transition:
+		background 0.15s ease,
+		transform 0.15s ease;
+}
+
+/* WCAG AA colour contrast overrides in both light and dark modes */
+:root {
+	--accent-color: #9e4500;
+	--accent-text: #7a3300;
+	--fg-muted-4: rgb(0 0 0 / 0.65);
+	--link-color: #9e4500;
+	--blue-fg: #1758a8;
+	--green-fg: #12662f;
+	--purple-fg: #7b2b96;
+	--red-fg: #a5151c;
+	--yellow-fg: #755200;
+	color-scheme: light dark;
+}
+
+[data-theme="dark"] {
+	--accent-color: #ffa348;
+	--accent-text: #ffa348;
+	--fg-muted-4: rgb(255 255 255 / 0.6);
+	--link-color: #ffa348;
+	--blue-fg: rgb(153 193 241);
+	--green-fg: rgb(143 240 164);
+	--purple-fg: rgb(220 138 221);
+	--red-fg: rgb(246 97 81);
+	--yellow-fg: rgb(248 228 92);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--accent-color: #ffa348;
+		--accent-text: #ffa348;
+		--fg-muted-4: rgb(255 255 255 / 0.6);
+		--link-color: #ffa348;
+		--blue-fg: rgb(153 193 241);
+		--green-fg: rgb(143 240 164);
+		--purple-fg: rgb(220 138 221);
+		--red-fg: rgb(246 97 81);
+		--yellow-fg: rgb(248 228 92);
+	}
+}
+
+a {
+	color: var(--link-color);
+}
+
+::placeholder,
+::-webkit-input-placeholder {
+	opacity: 0.75;
+}
+
+#sidebar:focus-within {
+	opacity: 1;
+}
+
+#paginator #paginator-counter,
+#article-list article h3,
+#article-list article .tags a,
+#site-footer .link,
+.buttons a.colored,
+.buttons button.colored,
+:target:not(#main-content),
+#comments #comments-wrapper .comment .author .instance.op {
+	color: var(--accent-text);
+}
+
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+	--nav-link-color: rgba(0, 0, 0, 0.78);
+}
+
+[data-theme="dark"] {
+	--nav-link-color: var(--fg-muted-5, rgba(255, 255, 255, 0.75));
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--nav-link-color: var(--fg-muted-5, rgba(255, 255, 255, 0.75));
+	}
+}
+
+#site-nav nav a,
+#site-nav nav summary {
+	color: var(--nav-link-color, var(--fg-muted-4));
+}
+
+#site-nav nav a:hover,
+#site-nav nav summary:hover {
+	color: var(--fg-color, #000);
+}
+
+#site-nav nav a.active,
+#site-nav nav #home a.active,
+#site-nav nav #theme-switcher .active {
+	color: var(--accent-text);
+}
+
+#site-footer nav a {
+	color: var(--nav-link-color, var(--fg-muted-4));
+}
+
+#site-footer nav a:hover {
+	color: var(--fg-color, #000);
+}
+
+#site-footer nav a.active {
+	color: var(--accent-text);
+}
+
+#site-footer .link:hover,
+#site-footer .link:active {
+	background-color: var(--accent-color);
+	color: #fff;
+}
+
+/* Override Duckquill's variables.html inline --accent-color where needed in light/dark */
+:root[data-theme="dark"] {
+	--accent-color: #ffa348;
+}

@@ -2,16 +2,15 @@
 
 set -euo pipefail
 
-git clone --depth 1  https://github.com/Pratyay360/blogs_md.git /tmp/blogs_md
+rm -rf /tmp/blogs_md
+git clone --depth 1 https://github.com/Pratyay360/blogs_md.git /tmp/blogs_md
 
-# curl -fsSL https://raw.githubusercontent.com/light-cms/md2smd/refs/heads/main/install.sh | sh
+find content/blog -maxdepth 1 -type f -name '*.md' ! -name '_index.md' -delete
+find content/devlog -maxdepth 1 -type f -name '*.md' ! -name '_index.md' -delete
+find content/notes -maxdepth 1 -type f -name '*.md' ! -name '_index.md' -delete
 
-md2smd /tmp/blogs_md/*
+cp -r /tmp/blogs_md/content/posts/* content/blog/
+cp -r /tmp/blogs_md/content/devlogs/* content/devlog/
+cp -r /tmp/blogs_md/content/notes/* content/notes/
 
-rm -rf /tmp/blogs_md/*/*/*.md
-
-
-mv /tmp/blogs_md/content/posts/* content/blog/
-# mv /tmp/blogs_md/content/blog/* content/blog/
-mv /tmp/blogs_md/content/devlogs/* content/devlog/
-mv /tmp/blogs_md/content/notes/* content/notes/
+node scripts/prepare-posts.mjs

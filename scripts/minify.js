@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Minify the site's CSS and JS in public/ after a Zine build.
+// Minify the site's CSS and JS in public/ after a Zola build.
 //
-// Zine copies assets/ verbatim into public/, so the readable sources in
-// assets/ stay untouched and only the generated output gets minified.
+// Zola copies static/ and compiled Sass into public/, so the readable sources
+// stay untouched and only the generated output gets minified.
 // Already-minified files (*.min.js / *.min.css) and generated bundles
-// (public/pagefind) are skipped.
+// (public/pagefind, public/processed_images) are skipped.
+import { existsSync } from "node:fs";
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -14,12 +15,13 @@ const lightningcss = require("lightningcss");
 const swc = require("@swc/core");
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const TARGET_DIRS = ["public/css", "public/js"];
-const SKIP_DIRS = new Set(["pagefind"]);
+const TARGET_DIR = path.join(ROOT, "public");
+const SKIP_DIRS = new Set(["pagefind", "processed_images"]);
 
 const isMinified = (file) => /\.min\.(?:js|css)$/i.test(file);
 
 async function collect(dir, out = []) {
+	if (!existsSync(dir)) return out;
 	const entries = await readdir(dir, { withFileTypes: true });
 	for (const entry of entries) {
 		const full = path.join(dir, entry.name);
@@ -32,7 +34,7 @@ async function collect(dir, out = []) {
 	return out;
 }
 
-const files = (await Promise.all(TARGET_DIRS.map((dir) => collect(path.join(ROOT, dir))))).flat();
+const files = await collect(TARGET_DIR);
 
 if (files.length === 0) {
 	console.log("minify: nothing to minify");
@@ -59,7 +61,7 @@ for (const file of files) {
 			const result = swc.minifySync(code, {
 				compress: true,
 				mangle: true,
-				module: true,
+				module: false,
 			});
 			await writeFile(file, result.code, "utf8");
 		}

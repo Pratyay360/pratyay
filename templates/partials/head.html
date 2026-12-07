@@ -1,0 +1,403 @@
+<head>
+	<!-- {{ now() | date(format='%F %a %R') }} -->
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="referrer" content="strict-origin-when-cross-origin" />
+	{%- set meta_desc %}{% include "partials/description.html" %}{% endset -%}
+	{%- set meta_title %}{% include "partials/title.html" %}{% endset -%}
+	<meta name="description" content="{{ meta_desc }}" />
+
+	{%- set is_thin_tag = term is defined and (term.pages | length) < 2 -%}
+	{%- set is_noindex = page?.extra?.noindex or section?.extra?.noindex or not current_path -%}
+	{%- if is_noindex %}
+		<meta name="robots" content="noindex, nofollow" />
+	{%- elif is_thin_tag %}
+		<meta name="robots" content="noindex, follow" />
+	{%- else %}
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		<link rel="canonical" href="{{ current_url | default(value='/') | safe }}" />
+	{%- endif %}
+
+	<meta name="author" content="Pratyay Mustafi" />
+	<meta name="ahrefs-site-verification" content="d3773a4e761cae81cfc313a1f250e863c527544e86f99edc96fd82d01cceb2cb" />
+	<meta name="theme-color" content="{{ config.extra?.accent_color | default(value='#9e4500') | safe }}" />
+	{%- if config.extra?.accent_color_dark %}
+		<meta name="theme-color" content="{{ config.extra.accent_color_dark | safe }}" media="(prefers-color-scheme: dark)" />
+	{%- endif %}
+	{%- if config.extra?.csp %}
+		{%- include "partials/csp.html" %}
+	{%- endif %}
+
+	<title>{{ meta_title }}</title>
+
+	{%- if config.extra?.comments %}
+		<link rel="me" href="https://{{ config.extra.comments.host }}/@{{ config.extra.comments.user }}" />
+		<meta name="fediverse:creator" content="@{{ config.extra.comments.user }}@{{ config.extra.comments.host }}" />
+	{%- endif %}
+
+	<link rel="manifest" href="/manifest.json" />
+	{%- include "partials/favicon.html" %}
+
+	{%- if config.generate_feeds and config.feed_filenames %}
+		{% for feed in config.feed_filenames %}
+			{% if feed == "atom.xml" %}
+				<link rel="alternate" type="application/atom+xml" title="{{ config.title }} - Atom Feed" href="{{ get_url(path=feed) | safe }}" />
+			{% elif feed == "rss.xml" %}
+				<link rel="alternate" type="application/rss+xml" title="{{ config.title }} - RSS Feed" href="{{ get_url(path=feed) | safe }}" />
+			{% else %}
+				<link rel="alternate" href="{{ get_url(path=feed) | safe }}" />
+			{% endif %}
+		{% endfor %}
+	{% endif %}
+	{%- if section is defined and section.generate_feeds and current_path and current_path != "/" %}
+		{%- set sec_feed = config.feed_filenames[0] | default(value="rss.xml") -%}
+		<link rel="alternate" type="application/rss+xml" title="{{ section.title }} - RSS Feed" href="{{ current_url ~ sec_feed | safe }}" />
+	{%- elif term is defined and taxonomy is defined and taxonomy.feed and current_url is defined %}
+		{%- set term_feed = config.feed_filenames[0] | default(value="rss.xml") -%}
+		<link rel="alternate" type="application/rss+xml" title="{{ term.name }} - RSS Feed" href="{{ current_url ~ term_feed | safe }}" />
+	{%- endif %}
+
+	<link rel="dns-prefetch" href="https://pratyay.goatcounter.com" />
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+	{%- include "partials/variables.html" %}
+
+	{%- set styles = [ "style.css", "icons.css" ] %}
+
+	{%- if config.extra?.bundled_fonts %}
+		{%- set styles = [...styles, "fonts.css"] %}
+	{%- endif %}
+
+	{%- if page?.extra?.katex or section?.extra?.katex or config.extra?.katex %}
+		{%- set styles = [...styles, "katex.css"] %}
+	{%- endif %}
+
+	{%- if config.extra?.styles %}
+		{%- set styles = [...styles, ...config.extra.styles] %}
+	{%- endif %}
+
+	{%- if page?.extra?.styles %}
+		{%- set styles = [...styles, ...page.extra.styles] %}
+	{%- elif section?.extra?.styles %}
+		{%- set styles = [...styles, ...section.extra.styles] %}
+	{%- endif %}
+
+	{%- if not config.extra?.debug?.no_styles %}
+		{%- for style in styles %}
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
+		{%- endfor %}
+
+		{%- if config.markdown?.highlighting and config.markdown.highlighting.light_theme and config.markdown.highlighting.dark_theme %}
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo-light.css') }}" media="(prefers-color-scheme: light)" />
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}" media="(prefers-color-scheme: dark)" />
+		{%- elif config.markdown?.highlighting and config.markdown.highlighting.theme %}
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo.css') }}" />
+		{%- endif %}
+	{%- endif %}
+
+	{%- set scripts = ["closable.js"] %}
+
+	{%- if config.extra?.show_copy_button %}
+		{%- set scripts = [...scripts, "copy-button.js"] %}
+	{%- endif %}
+
+	{%- if config.extra?.goatcounter %}
+		{%- set scripts = [...scripts, "count.js"] %}
+	{%- endif %}
+
+	{%- if page?.extra?.katex or section?.extra?.katex or config.extra?.katex %}
+		{%- set scripts = [...scripts, "katex.min.js", "auto-render.min.js", "katex-init.js"] %}
+	{%- endif %}
+
+	{%- if config.build_search_index %}
+		{%- if config.search.index_format == "elasticlunr_json" -%}
+			{%- set scripts = [...scripts, "elasticlunr.min.js", "search-elasticlunr.js"] %}
+		{%- elif config.search.index_format == "fuse_json" -%}
+			{%- set scripts = [...scripts, "fuse.js", "search-fuse.js"] %}
+		{%- endif -%}
+	{%- endif %}
+
+	{%- if config.extra.nav?.show_theme_switcher %}
+		{%- set scripts = [...scripts, "theme-switcher.js"] %}
+	{%- endif %}
+
+	{%- if page?.extra?.comments?.id %}
+		{%- set scripts = [...scripts, "comments.js"] %}
+	{%- endif %}
+
+	{%- if config.extra?.scripts %}
+		{%- set scripts = [...scripts, ...config.extra.scripts] %}
+	{%- endif %}
+
+	{%- if page?.extra?.scripts %}
+		{%- set scripts = [...scripts, ...page.extra.scripts] %}
+	{%- elif section?.extra?.scripts %}
+		{%- set scripts = [...scripts, ...section.extra.scripts] %}
+	{%- endif %}
+
+	{%- if scripts | length > 0 %}
+		{%- for script in scripts %}
+			<script type="text/javascript" defer {% if script == "count.js" %}data-goatcounter="https://{{ config.extra.goatcounter.user }}.{{ config.extra.goatcounter?.host | default(value='goatcounter.com') }}/count"{% endif %} src="{{ get_url(path=script) | safe }}"></script>
+		{%- endfor %}
+	{%- endif %}
+
+	{%- if page?.extra?.banner %}
+		{%- set og_image = current_url ~ page.extra.banner -%}
+	{%- else %}
+		{%- set og_image = get_url(path="fanzine.webp") -%}
+	{%- endif %}
+
+	<meta property="og:site_name" content="{{ config.title }}" />
+	<meta property="og:title" content="{{ meta_title }}" />
+	<meta property="og:url" content="{{ current_url | default(value='/') | safe }}" />
+	<meta property="og:description" content="{{ meta_desc }}" />
+	<meta property="og:locale" content="{{ <translate key='date_locale' default='en_US' language_strings /> }}" />
+
+	{%- if page is defined and (page.path is starting_with(pat="/blog/") or page.path is starting_with(pat="/devlog/") or page.path is starting_with(pat="/notes/")) %}
+		<meta property="og:type" content="article" />
+		{%- if page.date %}
+			<meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ') }}" />
+			{%- if page.updated %}
+				<meta property="article:modified_time" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%SZ') }}" />
+			{%- else %}
+				<meta property="article:modified_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ') }}" />
+			{%- endif %}
+		{%- endif %}
+		<meta property="article:author" content="Pratyay Mustafi" />
+		{%- if page.taxonomies?.tags %}
+			{%- for tag in page.taxonomies.tags %}
+				<meta property="article:tag" content="{{ tag }}" />
+			{%- endfor %}
+		{%- endif %}
+	{%- else %}
+		<meta property="og:type" content="website" />
+	{%- endif %}
+
+	<meta property="og:image" content="{{ og_image | safe }}" />
+	{%- if not page?.extra?.banner %}
+		<meta property="og:image:alt" content="Pratyay writes cover art" />
+		<meta property="og:image:width" content="500" />
+		<meta property="og:image:height" content="715" />
+		<meta property="og:image:type" content="image/webp" />
+	{%- endif %}
+
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@realPratyay" />
+	<meta name="twitter:creator" content="@realPratyay" />
+	<meta name="twitter:title" content="{{ meta_title }}" />
+	<meta name="twitter:description" content="{{ meta_desc }}" />
+	<meta name="twitter:image" content="{{ og_image | safe }}" />
+	{%- if not page?.extra?.banner %}
+		<meta name="twitter:image:alt" content="Pratyay writes cover art" />
+	{%- endif %}
+
+	{%- if current_path %}
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"@id": "https://www.pratyay.online/#website",
+				"url": "https://www.pratyay.online/",
+				"name": "Pratyay Mustafi",
+				"description": "Personal blog and technical guides by Pratyay Mustafi covering Linux, dotfiles, containers, and open-source software.",
+				"publisher": {
+					"@type": "Person",
+					"@id": "https://www.pratyay.online/#person",
+					"name": "Pratyay Mustafi",
+					"url": "https://www.pratyay.online/",
+					"image": "https://www.pratyay.online/fanzine.webp",
+					"description": "Software developer, Linux enthusiast, and open source contributor.",
+					"jobTitle": "Software Developer",
+					"sameAs": [
+						"https://github.com/Pratyay360",
+						"https://gitlab.com/pratyay360",
+						"https://codeberg.org/pratyay360",
+						"https://www.linkedin.com/in/pratyay360",
+						"https://mastodon.social/@realPratyay",
+						"https://x.com/realpratyay",
+						"https://bsky.app/profile/pratyaymustafi.bsky.social",
+						"https://www.instagram.com/realpratyay",
+						"https://www.facebook.com/realpratyay",
+						"https://buymeacoffee.com/Pratyay360"
+					],
+					"knowsAbout": [
+						"Linux",
+						"Dotfiles",
+						"Containerization",
+						"Tauri",
+						"Open Source Software",
+						"System Administration"
+					]
+				},
+				"potentialAction": {
+					"@type": "SearchAction",
+					"target": "https://www.pratyay.online/search/?q={search_term_string}",
+					"query-input": "required name=search_term_string"
+				},
+				"inLanguage": "en-US"
+			}
+		</script>
+	{%- endif %}
+
+	{%- if current_path and current_path != "/" and not is_noindex and not is_thin_tag %}
+		{%- set crumbs = current_path | trim(chars="/") | split(pat="/") -%}
+		{%- if page is defined and page.title -%}
+			{%- set leaf_title = page.title -%}
+		{%- elif section is defined and section.title -%}
+			{%- set leaf_title = section.title -%}
+		{%- elif term is defined and term.name -%}
+			{%- set leaf_title = term.name -%}
+		{%- elif taxonomy is defined and taxonomy.name -%}
+			{%- set leaf_title = taxonomy.name | capitalize -%}
+		{%- else -%}
+			{%- set leaf_title = "" -%}
+		{%- endif -%}
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				"itemListElement": [
+					{
+						"@type": "ListItem",
+						"position": 1,
+						"name": "Home",
+						"item": {{ get_url(path="/") | json_encode | safe }}
+					}
+					{%- set_global crumb_acc = "" -%}
+					{%- for seg in crumbs -%}
+						{%- set_global crumb_acc = crumb_acc ~ "/" ~ seg -%}
+						{%- if loop.last and leaf_title -%}
+							{%- set crumb_name = leaf_title -%}
+						{%- elif seg == "blog" -%}
+							{%- set crumb_name = "Blog" -%}
+						{%- elif seg == "devlog" -%}
+							{%- set crumb_name = "Devlog" -%}
+						{%- elif seg == "notes" -%}
+							{%- set crumb_name = "Notes" -%}
+						{%- elif seg == "contactme" -%}
+							{%- set crumb_name = "Contact" -%}
+						{%- else -%}
+							{%- set crumb_name = seg | capitalize -%}
+						{%- endif -%}
+					,{
+						"@type": "ListItem",
+						"position": {{ loop.index + 1 }},
+						"name": {{ crumb_name | json_encode | safe }}
+						{%- if not loop.last %},
+						"item": {{ get_url(path=crumb_acc ~ "/") | json_encode | safe }}
+						{%- endif %}
+					}
+					{%- endfor %}
+				]
+			}
+		</script>
+	{%- endif %}
+
+	{%- if page is defined and (page.path is starting_with(pat="/blog/") or page.path is starting_with(pat="/devlog/") or page.path is starting_with(pat="/notes/")) %}
+		{%- if page.path is starting_with(pat="/blog/") -%}
+			{%- set article_type = "BlogPosting" -%}
+			{%- set article_section = "Blog" -%}
+		{%- elif page.path is starting_with(pat="/devlog/") -%}
+			{%- set article_type = "Article" -%}
+			{%- set article_section = "Devlog" -%}
+		{%- else -%}
+			{%- set article_type = "Article" -%}
+			{%- set article_section = "Release Notes" -%}
+		{%- endif -%}
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "{{ article_type }}",
+				"isPartOf": {
+					"@id": "https://www.pratyay.online/#website"
+				},
+				"mainEntityOfPage": {
+					"@type": "WebPage",
+					"@id": {{ page.permalink | json_encode | safe }}
+				},
+				"url": {{ page.permalink | json_encode | safe }},
+				"headline": {{ page.title | json_encode | safe }},
+				"articleSection": {{ article_section | json_encode | safe }},
+				{%- if meta_desc %}
+				"description": {{ meta_desc | json_encode | safe }},
+				{%- endif %}
+				"image": {{ og_image | json_encode | safe }},
+				{%- if page.date %}
+				"datePublished": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ') }}",
+				{%- if page.updated %}
+				"dateModified": "{{ page.updated | date(format='%Y-%m-%dT%H:%M:%SZ') }}",
+				{%- else %}
+				"dateModified": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ') }}",
+				{%- endif %}
+				{%- endif %}
+				"author": {
+					"@type": "Person",
+					"@id": "https://www.pratyay.online/#person",
+					"name": "Pratyay Mustafi",
+					"url": "https://www.pratyay.online/"
+				},
+				"publisher": {
+					"@type": "Person",
+					"@id": "https://www.pratyay.online/#person",
+					"name": "Pratyay Mustafi",
+					"url": "https://www.pratyay.online/",
+					"image": "https://www.pratyay.online/fanzine.webp"
+				},
+				{%- if page.taxonomies?.tags %}
+				"keywords": {{ page.taxonomies.tags | join(sep=", ") | json_encode | safe }},
+				{%- endif %}
+				{%- if page.word_count > 0 %}
+				"wordCount": {{ page.word_count }},
+				{%- endif %}
+				"inLanguage": "en-US"
+			}
+		</script>
+	{%- elif current_path and (current_path == "/blog/" or current_path == "/devlog/" or current_path == "/notes/" or current_path == "/tags/") %}
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "CollectionPage",
+				"isPartOf": {
+					"@id": "https://www.pratyay.online/#website"
+				},
+				"url": {{ current_url | default(value='/') | json_encode | safe }},
+				"name": {{ meta_title | json_encode | safe }},
+				"description": {{ meta_desc | json_encode | safe }},
+				"inLanguage": "en-US"
+			}
+		</script>
+	{%- elif current_path and (current_path == "/about/" or current_path == "/contactme/") %}
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "ProfilePage",
+				"isPartOf": {
+					"@id": "https://www.pratyay.online/#website"
+				},
+				"mainEntity": {
+					"@id": "https://www.pratyay.online/#person"
+				},
+				"url": {{ current_url | default(value='/') | json_encode | safe }},
+				"name": {{ meta_title | json_encode | safe }},
+				"description": {{ meta_desc | json_encode | safe }},
+				"inLanguage": "en-US"
+			}
+		</script>
+	{%- endif %}
+
+	{%- if current_path and current_path == "/" %}
+		<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T6XWND2M"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+		</script>
+		<script type="text/javascript">
+			(function(c,l,a,r,i,t,y){
+				c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+				t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+				y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+			})(window, document, "clarity", "script", "z1cwuajayp");
+		</script>
+	{%- endif %}
+</head>

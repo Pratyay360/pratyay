@@ -1,0 +1,15 @@
+{%- if page is defined and page.description -%}
+	{{- page.description -}}
+{%- elif page is defined and page.summary -%}
+	{{- page.summary | striptags | trim | truncate(length=160) -}}
+{%- elif section is defined and section.description -%}
+	{{- section.description -}}
+{%- elif term is defined -%}
+	{{- "Browse " ~ (term.pages | length) ~ " posts and guides tagged “" ~ term.name ~ "” by Pratyay Mustafi." -}}
+{%- elif taxonomy is defined -%}
+	{{- "Browse all " ~ (terms | length) ~ " " ~ taxonomy.name ~ " across blog posts, devlog entries, and release notes by Pratyay Mustafi." -}}
+{%- elif not current_path -%}
+	{{- "The page you are looking for does not exist or has been moved." -}}
+{%- else -%}
+	{{- config.description -}}
+{%- endif -%}

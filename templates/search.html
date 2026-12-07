@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<div data-pagefind-ignore="all">
+		<script type="module" src="/pagefind/pagefind-component-ui.js"></script>
+		<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+		<h1>{{ page.title }}</h1>
+		{{ page.content | safe }}
+		<pagefind-config excerpt-length="20"></pagefind-config>
+		<pagefind-searchbox show-sub-results></pagefind-searchbox>
+		<script type="module">
+			const q = new URLSearchParams(window.location.search).get("q");
+			if (q) {
+				customElements.whenDefined("pagefind-searchbox").then(() => {
+					const box = document.querySelector("pagefind-searchbox");
+					const input = box?.querySelector("input") || box?.shadowRoot?.querySelector("input");
+					if (input) {
+						input.value = q;
+						input.dispatchEvent(new Event("input", { bubbles: true }));
+					}
+				});
+			}
+		</script>
+	</div>
+{% endblock content %}

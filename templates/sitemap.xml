@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	{%- set tags_tax = get_taxonomy(kind="tags") -%}
+	{%- set_global thin_tag_urls = [] -%}
+	{%- for term in tags_tax.items -%}
+		{%- if (term.pages | length) < 2 -%}
+			{%- set_global thin_tag_urls = [...thin_tag_urls, term.permalink] -%}
+		{%- endif -%}
+	{%- endfor -%}
+	{%- for entry in entries -%}
+		{%- if not entry.extra?.noindex and entry.permalink not in thin_tag_urls %}
+	<url>
+		<loc>{{ entry.permalink | escape_xml | safe }}</loc>
+		{%- if entry.updated %}
+		<lastmod>{{ entry.updated }}</lastmod>
+		{%- endif %}
+	</url>
+		{%- endif %}
+	{%- endfor %}
+</urlset>

@@ -2,3 +2,6 @@
 	path = blogs_md
 	url = https://github.com/Pratyay360/blogs_md
 	branch = main
+[submodule "themes/duckquill"]
+	path = themes/duckquill
+	url = https://codeberg.org/daudix/duckquill.git

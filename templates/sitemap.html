@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>{{ page.title }}</h1>
+	{{ page.content | safe }}
+
+	{%- set root = get_section(path="_index.md") -%}
+	<ul>
+		<li>
+			<a href="{{ root.permalink | safe }}">{{ root.title }}</a>
+			<span> — </span>
+			<span>{{ root.path }}</span>
+			{%- if root.description %}
+				<br /><small><em>{{ root.description }}</em></small>
+			{%- endif %}
+		</li>
+		{%- for p in root.pages %}
+			<li>
+				<a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+				<span> — </span>
+				<span>{{ p.path }}</span>
+				{%- if p.description %}
+					<br /><small><em>{{ p.description }}</em></small>
+				{%- endif %}
+			</li>
+		{%- endfor %}
+		{%- for sec_path in root.subsections %}
+			{%- set sec = get_section(path=sec_path) %}
+			<li>
+				<a href="{{ sec.permalink | safe }}">{{ sec.title }}</a>
+				<span> — </span>
+				<span>{{ sec.path }}</span>
+				{%- if sec.description %}
+					<br /><small><em>{{ sec.description }}</em></small>
+				{%- endif %}
+			</li>
+			{%- for p in sec.pages %}
+				<li>
+					<a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+					<span> — </span>
+					<span>{{ p.path }}</span>
+					{%- if p.description %}
+						<br /><small><em>{{ p.description }}</em></small>
+					{%- endif %}
+				</li>
+			{%- endfor %}
+		{%- endfor %}
+	</ul>
+{% endblock content %}
