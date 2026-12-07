@@ -12,6 +12,6 @@ rm -rf /tmp/blogs_md/*/*/*.md
 
 
 mv /tmp/blogs_md/content/posts/* content/blog/
-mv /tmp/blogs_md/content/blog/* content/blog/
+# mv /tmp/blogs_md/content/blog/* content/blog/
 mv /tmp/blogs_md/content/devlogs/* content/devlog/
 mv /tmp/blogs_md/content/notes/* content/notes/

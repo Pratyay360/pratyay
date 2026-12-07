@@ -43,7 +43,6 @@ description = "start the dev server"
 
 [tasks.deploy]
 run = [
-    "mise run build",
     "surge public/ publish",
 ]
 description = "deploy the site"
