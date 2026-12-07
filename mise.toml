@@ -12,6 +12,7 @@ bun = "latest"
 "npm:pagefind" = "latest"
 biome = "latest"
 prettier = "latest"
+crush = "latest"
 # wrangler = { version = "latest", allow_builds = ["esbuild", "sharp", "workerd"] }
 
 [settings]
@@ -19,7 +20,7 @@ experimental = true
 
 
 [tasks.fetch]
-run = "bun scripts/fetch.js"
+run = "bash scripts/fetch.sh"
 description = "fetch the latest posts"
 
 [tasks.build]
