@@ -4,7 +4,7 @@ set -euo pipefail
 
 git clone --depth 1  https://github.com/Pratyay360/blogs_md.git /tmp/blogs_md
 
-curl -fsSL https://raw.githubusercontent.com/light-cms/md2smd/refs/heads/main/install.sh | sh
+# curl -fsSL https://raw.githubusercontent.com/light-cms/md2smd/refs/heads/main/install.sh | sh
 
 md2smd /tmp/blogs_md/*
 
