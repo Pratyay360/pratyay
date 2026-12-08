@@ -2,15 +2,26 @@
 
 set -euo pipefail
 
-rm -rf /tmp/blogs_md
-git clone --depth 1 https://github.com/Pratyay360/blogs_md.git /tmp/blogs_md
+SRC_DIR="/tmp/blogs_md"
+rm -rf "$SRC_DIR"
+if ! git clone --depth 1 https://github.com/Pratyay360/blogs_md.git "$SRC_DIR" 2>/dev/null; then
+	if [ -d "blogs_md/content" ]; then
+		echo "Using local blogs_md submodule."
+		SRC_DIR="blogs_md"
+	else
+		echo "Error: failed to clone blogs_md and no local blogs_md/content directory found." >&2
+		exit 1
+	fi
+fi
 
-find content/blog -maxdepth 1 -type f -name '*.md' ! -name '_index.md' -delete
-find content/devlog -maxdepth 1 -type f -name '*.md' ! -name '_index.md' -delete
-find content/notes -maxdepth 1 -type f -name '*.md' ! -name '_index.md' -delete
+mkdir -p content/blog content/devlog content/notes
 
-cp -r /tmp/blogs_md/content/posts/* content/blog/
-cp -r /tmp/blogs_md/content/devlogs/* content/devlog/
-cp -r /tmp/blogs_md/content/notes/* content/notes/
+find content/blog -maxdepth 1 \( -type f -o -type l \) -name '*.md' ! -name '_index.md' -delete
+find content/devlog -maxdepth 1 \( -type f -o -type l \) -name '*.md' ! -name '_index.md' -delete
+find content/notes -maxdepth 1 \( -type f -o -type l \) -name '*.md' ! -name '_index.md' -delete
+
+find "$SRC_DIR/content/posts" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/blog/ \;
+find "$SRC_DIR/content/devlogs" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/devlog/ \;
+find "$SRC_DIR/content/notes" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/notes/ \;
 
 node scripts/prepare-posts.mjs
