@@ -47,7 +47,8 @@ show_theme_switcher = true
 show_repo = false
 links = [
 	{ url = "@/blog/_index.md", name = "Blog" },
-	{ url = "https://pratyay360.github.io", name = "Projects" },
+	{ url = "@/projects/_index.md", name = "Projects" },
+	{ url = "@/guides/_index.md", name = "Guides" },
 	{ url = "@/devlog/_index.md", name = "Devlog" },
 	{ url = "@/notes/_index.md", name = "Notes" },
 	{ url = "/tags/", name = "Tags" },

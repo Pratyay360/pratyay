@@ -29,6 +29,27 @@
 		</div>
 	</section>
 
+	{%- set projects = get_section(path="projects/_index.md") -%}
+	<section id="projects">
+		<h2>Projects</h2>
+		<div id="article-list">
+			{%- for project in projects.pages %}
+				{%- if loop.index <= 6 %}
+				<article class="h-entry">
+					<a href="{{ project.permalink | safe }}" aria-hidden="true" tabindex="-1"></a>
+					<h3>
+						<a class="u-url p-name" href="{{ project.permalink | safe }}">{{ project.title }}</a>
+					</h3>
+					{%- if project.description %}
+						<p class="p-summary">{{ project.description }}</p>
+					{%- endif %}
+				</article>
+				{%- endif %}
+			{%- endfor %}
+		</div>
+		<p><a href="{{ get_url(path='@/projects/_index.md') }}">All projects →</a></p>
+	</section>
+
 	{%- set notes = get_section(path="notes/_index.md") -%}
 	<section id="notes">
 		<h2>Notes</h2>
