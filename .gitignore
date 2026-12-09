@@ -1,9 +1,9 @@
 .wrangler/
 public
 .commandcode/taste/
-content/blog/*.md
+content/blog/**
 !content/blog/_index.md
-content/devlog/*.md
+content/devlog/**
 !content/devlog/_index.md
 content/notes/**
 !content/notes/_index.md

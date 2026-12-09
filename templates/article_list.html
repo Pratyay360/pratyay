@@ -10,6 +10,7 @@
 		<a href="{{ get_url(path='tags/', lang=lang) ~ '/' }}">{{ <translate key="browse_by_tag" default="Browse by tag" language_strings /> }}</a>
 		{%- endif %}
 		{%- if section?.pages %}<span>{{ section.pages | length }} articles</span>{% endif %}
+		{%- if section?.subsections and section.subsections | length > 0 %}<span>{{ section.subsections | length }} guide series</span>{% endif %}
 	</div>
 </header>
 
@@ -19,7 +20,34 @@
 </div>
 {%- endif %}
 
+{%- if section?.subsections and section.subsections | length > 0 and paginator?.current_index | default(value=1) == 1 %}
+<section class="archive-subsections" aria-label="Guide series">
+	{%- for sub_path in section.subsections %}
+		{%- set sub = get_section(path=sub_path, lang=lang) %}
+	<article class="article-row">
+		<div class="article-row-date">
+			<span class="article-status">Guides</span>
+			<span class="reading-time">{{ sub.pages | length }} pages</span>
+		</div>
+		<div class="article-row-body">
+			<h2><a href="{{ sub.permalink | safe }}">{{ sub.title }}</a></h2>
+			{%- if sub.description %}<div class="article-summary">{{ sub.description | markdown | safe }}</div>{% endif %}
+			{%- if sub.pages | length > 0 %}
+			<ul class="subsection-pages">
+				{%- for p in sub.pages %}
+				<li><a href="{{ p.permalink | safe }}">{{ p.title }}</a></li>
+				{%- endfor %}
+			</ul>
+			{%- endif %}
+		</div>
+	</article>
+	{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if paginator?.pages or section?.pages | length > 0 or section?.subsections | length == 0 %}
 {% include "partials/articles.html" %}
+{%- endif %}
 
 {%- if paginator?.pages %}
 <nav id="paginator" aria-label="Pagination">

@@ -28,14 +28,17 @@
 		{%- for post in blog.pages %}
 		{%- if loop.index <= 5 %}
 		<li>
-			{%- if post.date %}
-			<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
-			{%- endif %}
-			<div>
-				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
-				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+			<div class="latest-item-meta">
+				{%- if post.date %}
+				<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
+				{%- endif %}
+				{%- if post.reading_time %}<span class="reading-time">{{ post.reading_time }} min read</span>{% endif %}
 				{%- set views_path = post.path %}
 				{%- include "partials/view-count.html" %}
+			</div>
+			<div class="latest-item-body">
+				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
 			</div>
 		</li>
 		{%- endif %}
@@ -55,14 +58,17 @@
 		{%- for post in devlog.pages %}
 		{%- if loop.index <= 5 %}
 		<li>
-			{%- if post.date %}
-			<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
-			{%- endif %}
-			<div>
-				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
-				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+			<div class="latest-item-meta">
+				{%- if post.date %}
+				<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
+				{%- endif %}
+				{%- if post.reading_time %}<span class="reading-time">{{ post.reading_time }} min read</span>{% endif %}
 				{%- set views_path = post.path %}
 				{%- include "partials/view-count.html" %}
+			</div>
+			<div class="latest-item-body">
+				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
 			</div>
 		</li>
 		{%- endif %}
@@ -72,7 +78,7 @@
 {%- endif %}
 
 {%- set notes = get_section(path="notes/_index.md", lang=lang) -%}
-{%- if notes.pages %}
+{%- if notes.pages or notes.subsections | length > 0 %}
 <section class="latest-writing" aria-labelledby="latest-notes-title">
 	<div class="section-heading">
 		<h2 id="latest-notes-title">{{ notes.title }}</h2>
@@ -82,17 +88,33 @@
 		{%- for post in notes.pages %}
 		{%- if loop.index <= 5 %}
 		<li>
-			{%- if post.date %}
-			<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
-			{%- endif %}
-			<div>
-				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
-				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+			<div class="latest-item-meta">
+				{%- if post.date %}
+				<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
+				{%- endif %}
+				{%- if post.reading_time %}<span class="reading-time">{{ post.reading_time }} min read</span>{% endif %}
 				{%- set views_path = post.path %}
 				{%- include "partials/view-count.html" %}
 			</div>
+			<div class="latest-item-body">
+				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+			</div>
 		</li>
 		{%- endif %}
+		{%- endfor %}
+		{%- for sub_path in notes.subsections %}
+		{%- set sub = get_section(path=sub_path, lang=lang) %}
+		<li>
+			<div class="latest-item-meta">
+				<span class="article-status">Guides</span>
+				<span class="reading-time">{{ sub.pages | length }} pages</span>
+			</div>
+			<div class="latest-item-body">
+				<h3><a href="{{ sub.permalink | safe }}">{{ sub.title }}</a></h3>
+				{%- if sub.description %}<p>{{ sub.description }}</p>{% endif %}
+			</div>
+		</li>
 		{%- endfor %}
 	</ol>
 </section>

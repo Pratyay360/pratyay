@@ -25,6 +25,7 @@
 	<article class="article-row{% if article_type %} {{ article_type }}{% endif %}">
 		<div class="article-row-date">
 			{%- if page.date %}<time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format=date_format) }}</time>{% endif %}
+			{%- if page.reading_time %}<span class="reading-time">{{ page.reading_time }} min read</span>{% endif %}
 			{%- if article_type %}<span class="article-status">{{ article_string }}</span>{% endif %}
 			{%- set views_path = page.path %}
 			{%- include "partials/view-count.html" %}
@@ -34,7 +35,7 @@
 			{%- if page.description %}<div class="article-summary">{{ page.description | markdown | safe }}</div>{% endif %}
 			{%- if page.authors or page?.taxonomies %}
 			<footer class="article-row-meta">
-				{%- if page.authors %}<span>{% include "partials/authors.html" %}</span>{% endif %}
+				{%- if page.authors %}<span class="meta-authors">{% include "partials/authors.html" %}</span>{% endif %}
 				{%- if page?.taxonomies %}
 					{%- for name, taxon in page.taxonomies %}
 					<ul class="tags" aria-label="{{ name | capitalize }}">

@@ -50,6 +50,27 @@
 						{%- endif %}
 					</li>
 				{%- endfor %}
+				{%- for sub_path in sec.subsections %}
+					{%- set sub = get_section(path=sub_path) %}
+					<li>
+						<a href="{{ sub.permalink | safe }}">{{ sub.title }}</a>
+						<span> — </span>
+						<span>{{ sub.path }}</span>
+						{%- if sub.description %}
+							<br /><small><em>{{ sub.description }}</em></small>
+						{%- endif %}
+					</li>
+					{%- for p in sub.pages %}
+						<li>
+							<a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+							<span> — </span>
+							<span>{{ p.path }}</span>
+							{%- if p.description %}
+								<br /><small><em>{{ p.description }}</em></small>
+							{%- endif %}
+						</li>
+					{%- endfor %}
+				{%- endfor %}
 			{%- endfor %}
 		</ul>
 	</div>
