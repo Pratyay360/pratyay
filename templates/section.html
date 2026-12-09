@@ -1,11 +1,17 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>{{ section.title }}</h1>
+<header class="page-header">
+	<h1>{{ section.title }}</h1>
+	{%- if section.description %}<p>{{ section.description }}</p>{% endif %}
+</header>
 {%- include "partials/statements.html" -%}
-{{ section.content | safe }}
+{%- if section?.extra?.toc and not section?.extra?.toc_sidebar %}
+	{%- include "partials/toc.html" -%}
+{%- endif %}
+<div class="page-content">
+	{{ section.content | safe }}
 
-{%- if section.subsections | length > 0 or section.pages | length > 0 %}
 	{%- if section.subsections | length > 0 %}
 		<h2>Sections</h2>
 		<ul>
@@ -30,5 +36,5 @@
 			{%- endfor %}
 		</ul>
 	{%- endif %}
-{%- endif %}
+</div>
 {% endblock content %}

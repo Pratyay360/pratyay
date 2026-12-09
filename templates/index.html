@@ -1,69 +1,100 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<h1>{{ section.title }}</h1>
+<header class="home-intro">
+	<div class="home-title-group">
+		<p class="home-edition">Linux, Dotfiles &amp; Tech Journal</p>
+		<h1>{{ config.title }}</h1>
+	</div>
+	{%- if section.description %}
+	<p class="home-summary">{{ section.description }}</p>
+	{%- endif %}
+</header>
+
+<div class="home-copy">
 	{{ section.content | safe }}
+</div>
 
-	{%- set blog = get_section(path="blog/_index.md") -%}
-	<section id="latest-posts">
-		<h2>Latest Posts</h2>
-		<div id="article-list">
-			{%- for post in blog.pages %}
-				<article class="h-entry">
-					<a href="{{ post.permalink | safe }}" aria-hidden="true" tabindex="-1"></a>
-					<h3>
-						<a class="u-url p-name" href="{{ post.permalink | safe }}">{{ post.title }}</a>
-					</h3>
-					{%- if post.description %}
-						<p class="p-summary">{{ post.description }}</p>
-					{%- endif %}
-					{%- if post.date %}
-						<div class="details">
-							<small>
-								<time class="dt-published" datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format="%B %d, %Y") }}</time>
-							</small>
-						</div>
-					{%- endif %}
-				</article>
-			{%- endfor %}
-		</div>
-	</section>
+{%- set date_format = <translate key="date_format" default="%B %d, %Y" language_strings /> -%}
 
-	{%- set projects = get_section(path="projects/_index.md") -%}
-	<section id="projects">
-		<h2>Projects</h2>
-		<div id="article-list">
-			{%- for project in projects.pages %}
-				{%- if loop.index <= 6 %}
-				<article class="h-entry">
-					<a href="{{ project.permalink | safe }}" aria-hidden="true" tabindex="-1"></a>
-					<h3>
-						<a class="u-url p-name" href="{{ project.permalink | safe }}">{{ project.title }}</a>
-					</h3>
-					{%- if project.description %}
-						<p class="p-summary">{{ project.description }}</p>
-					{%- endif %}
-				</article>
-				{%- endif %}
-			{%- endfor %}
-		</div>
-		<p><a href="{{ get_url(path='@/projects/_index.md') }}">All projects →</a></p>
-	</section>
+{%- set blog = get_section(path="blog/_index.md", lang=lang) -%}
+{%- if blog.pages %}
+<section class="latest-writing" aria-labelledby="latest-writing-title">
+	<div class="section-heading">
+		<h2 id="latest-writing-title">{{ <translate key="latest_writing" default="Latest writing" language_strings /> }}</h2>
+		<a href="{{ blog.permalink | safe }}">{{ <translate key="browse_all_articles" default="Browse all articles" language_strings /> }}</a>
+	</div>
+	<ol class="latest-list">
+		{%- for post in blog.pages %}
+		{%- if loop.index <= 5 %}
+		<li>
+			{%- if post.date %}
+			<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
+			{%- endif %}
+			<div>
+				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+				{%- set views_path = post.path %}
+				{%- include "partials/view-count.html" %}
+			</div>
+		</li>
+		{%- endif %}
+		{%- endfor %}
+	</ol>
+</section>
+{%- endif %}
 
-	{%- set notes = get_section(path="notes/_index.md") -%}
-	<section id="notes">
-		<h2>Notes</h2>
-		<ul>
-			{%- for note in notes.pages %}
-				<li>
-					{%- if note.date %}
-						<small>
-							<time datetime="{{ note.date | date(format='%Y-%m-%d') }}">{{ note.date | date(format="%B %d, %Y") }}</time>
-						</small>
-					{%- endif %}
-					<a href="{{ note.permalink | safe }}">{{ note.title }}</a>
-				</li>
-			{%- endfor %}
-		</ul>
-	</section>
+{%- set devlog = get_section(path="devlog/_index.md", lang=lang) -%}
+{%- if devlog.pages %}
+<section class="latest-writing" aria-labelledby="latest-devlog-title">
+	<div class="section-heading">
+		<h2 id="latest-devlog-title">{{ devlog.title }}</h2>
+		<a href="{{ devlog.permalink | safe }}">Browse all devlog entries</a>
+	</div>
+	<ol class="latest-list">
+		{%- for post in devlog.pages %}
+		{%- if loop.index <= 5 %}
+		<li>
+			{%- if post.date %}
+			<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
+			{%- endif %}
+			<div>
+				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+				{%- set views_path = post.path %}
+				{%- include "partials/view-count.html" %}
+			</div>
+		</li>
+		{%- endif %}
+		{%- endfor %}
+	</ol>
+</section>
+{%- endif %}
+
+{%- set notes = get_section(path="notes/_index.md", lang=lang) -%}
+{%- if notes.pages %}
+<section class="latest-writing" aria-labelledby="latest-notes-title">
+	<div class="section-heading">
+		<h2 id="latest-notes-title">{{ notes.title }}</h2>
+		<a href="{{ notes.permalink | safe }}">Browse all notes</a>
+	</div>
+	<ol class="latest-list">
+		{%- for post in notes.pages %}
+		{%- if loop.index <= 5 %}
+		<li>
+			{%- if post.date %}
+			<time datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format=date_format) }}</time>
+			{%- endif %}
+			<div>
+				<h3><a href="{{ post.permalink | safe }}">{{ post.title }}</a></h3>
+				{%- if post.description %}<p>{{ post.description }}</p>{% endif %}
+				{%- set views_path = post.path %}
+				{%- include "partials/view-count.html" %}
+			</div>
+		</li>
+		{%- endif %}
+		{%- endfor %}
+	</ol>
+</section>
+{%- endif %}
 {% endblock content %}

@@ -102,7 +102,7 @@
 	{%- endif %}
 
 	{%- if config.extra?.goatcounter %}
-		{%- set scripts = [...scripts, "count.js"] %}
+		{%- set scripts = [...scripts, "count.js", "js/views.js"] %}
 	{%- endif %}
 
 	{%- if page?.extra?.katex or section?.extra?.katex or config.extra?.katex %}
@@ -140,6 +140,9 @@
 			<script type="text/javascript" defer {% if script == "count.js" %}data-goatcounter="https://{{ config.extra.goatcounter.user }}.{{ config.extra.goatcounter?.host | default(value='goatcounter.com') }}/count"{% endif %} src="{{ get_url(path=script) | safe }}"></script>
 		{%- endfor %}
 	{%- endif %}
+
+	<link rel="stylesheet" href="{{ get_url(path='pagefind/pagefind-component-ui.css') | safe }}" />
+	<script src="{{ get_url(path='pagefind/pagefind-component-ui.js') }}" type="module"></script>
 
 	{%- if page?.extra?.banner %}
 		{%- set og_image = current_url ~ page.extra.banner -%}

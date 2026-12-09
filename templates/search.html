@@ -1,25 +1,33 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<div data-pagefind-ignore="all">
-		<script type="module" src="/pagefind/pagefind-component-ui.js"></script>
-		<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
-		<h1>{{ page.title }}</h1>
-		{{ page.content | safe }}
-		<pagefind-config excerpt-length="20"></pagefind-config>
-		<pagefind-searchbox show-sub-results></pagefind-searchbox>
-		<script type="module">
-			const q = new URLSearchParams(window.location.search).get("q");
-			if (q) {
-				customElements.whenDefined("pagefind-searchbox").then(() => {
-					const box = document.querySelector("pagefind-searchbox");
-					const input = box?.querySelector("input") || box?.shadowRoot?.querySelector("input");
-					if (input) {
-						input.value = q;
-						input.dispatchEvent(new Event("input", { bubbles: true }));
-					}
-				});
+<header class="page-header search-header">
+	<h1>{{ page.title }}</h1>
+	{%- if page.description %}<p>{{ page.description }}</p>{% endif %}
+</header>
+
+<section id="search-container" aria-label="Site search" data-pagefind-ignore="all">
+	<pagefind-config excerpt-length="20"></pagefind-config>
+	<pagefind-input
+		placeholder="{{ <translate key='search_for' default='Search for' language_strings /> }}…"></pagefind-input>
+	<pagefind-summary aria-live="polite"></pagefind-summary>
+	<pagefind-results></pagefind-results>
+	<noscript>
+		<p class="error-state">Search needs JavaScript. Use the Blog, Devlog, or Notes pages to browse the archive.</p>
+	</noscript>
+</section>
+
+<script type="module">
+	const q = new URLSearchParams(window.location.search).get("q");
+	if (q) {
+		customElements.whenDefined("pagefind-input").then(() => {
+			const inputEl = document.querySelector("#search-container pagefind-input");
+			const input = inputEl?.querySelector("input") || inputEl?.shadowRoot?.querySelector("input");
+			if (input) {
+				input.value = q;
+				input.dispatchEvent(new Event("input", { bubbles: true }));
 			}
-		</script>
-	</div>
+		});
+	}
+</script>
 {% endblock content %}

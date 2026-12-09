@@ -23,5 +23,7 @@ find content/notes -maxdepth 1 \( -type f -o -type l \) -name '*.md' ! -name '_i
 find "$SRC_DIR/content/posts" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/blog/ \;
 find "$SRC_DIR/content/devlogs" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/devlog/ \;
 find "$SRC_DIR/content/notes" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/notes/ \;
+find "$SRC_DIR/content/guides" -maxdepth 1 -name '*.md' ! -name '_index.md' -exec cp {} content/notes/ \;
+
 
 node scripts/prepare-posts.mjs

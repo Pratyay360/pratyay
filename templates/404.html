@@ -1,18 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-<picture>
-	<source srcset="{{ get_url(path='404.png') }}" media="(prefers-reduced-motion: reduce)" />
-	<img id="not-found" class="pixels transparent no-hover" alt="404" {%- if config.markdown.lazy_async_image -%}decoding="async" loading="lazy"{%- endif -%} src="{{ get_url(path='404.gif') }}" />
-</picture>
-
-<h1>Page Not Found</h1>
-
-<p>The page you are looking for does not exist or got deleted.</p>
-
-<div class="buttons">
-	<a href="{{ get_url(path='/', lang=lang) }}">Go Home</a>
-	<a href="{{ get_url(path='sitemap/') }}">Sitemap</a>
-	<a href="{{ get_url(path='search/') }}">Search</a>
-</div>
+<section class="not-found-page">
+	<picture>
+		<source srcset="{{ get_url(path='404.png') }}" media="(prefers-reduced-motion: reduce)" />
+		<img id="not-found" class="pixels transparent no-hover" alt="404" {%- if config.markdown.lazy_async_image -%}decoding="async" loading="lazy"{%- endif -%} src="{{ get_url(path='404.gif') }}" />
+	</picture>
+	<p class="not-found-code">404</p>
+	<h1>{{ <translate key="not_found_title" default="Page not found" language_strings /> }}</h1>
+	<p>{{ <translate key="not_found_message" default="The requested page does not exist or has moved." language_strings /> }}</p>
+	<a class="not-found-link" href="{{ get_url(path='/', lang=lang) }}">{{ <translate key="return_to_journal" default="Return to the journal" language_strings /> }}</a>
+</section>
 {% endblock content %}

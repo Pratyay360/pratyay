@@ -1,29 +1,19 @@
-{%- if config.title -%}
-	{%- set suffix = config.title | safe -%}
-{%- else -%}
-	{{- throw(message='Title has not been set in zola.toml, Please set one.') -}}
-{%- endif -%}
-{%- set custom_separator = config.extra?.title_separator | default(value="-") -%}
-{%- set separator = " " ~ custom_separator ~ " " -%}
+{%- set brand = config.extra.brand | default(value=config.title) -%}
+{%- set separator = config.extra.title_separator | default(value='|') -%}
+{%- set home_url = get_url(path='/', lang=lang) ~ '/' -%}
 
-{%- if lang != config.default_language %}
-	{%- set base_path = "/" ~ lang ~ "/" %}
-{%- else -%}
-	{%- set base_path = "/" %}
-{%- endif %}
-
-{%- if current_path and current_path == base_path -%}
-	{{- config.title ~ " | Linux, Dotfiles & Tech Blog" -}}
+{%- if current_url is defined and current_url == home_url -%}
+	{{- config.title ~ ' | Linux, Dotfiles & Tech Blog' -}}
 {%- elif title is defined and title -%}
-	{{- title ~ separator ~ suffix -}}
-{%- elif section is defined and section.title -%}
-	{{- section.title ~ separator ~ suffix -}}
+	{{- title ~ ' ' ~ separator ~ ' ' ~ brand -}}
 {%- elif page is defined and page.title -%}
-	{{- page.title ~ separator ~ suffix -}}
+	{{- page.title ~ ' ' ~ separator ~ ' ' ~ brand -}}
+{%- elif section is defined and section.title -%}
+	{{- section.title ~ ' ' ~ separator ~ ' ' ~ brand -}}
 {%- elif term is defined and term.name -%}
-	{{- "Posts tagged “" ~ term.name ~ "”" ~ separator ~ suffix -}}
+	{{- 'Posts tagged “' ~ term.name ~ '” ' ~ separator ~ ' ' ~ brand -}}
 {%- elif taxonomy is defined and taxonomy.name -%}
-	{{- (taxonomy.name | capitalize) ~ separator ~ suffix -}}
+	{{- (taxonomy.name | capitalize) ~ ' ' ~ separator ~ ' ' ~ brand -}}
 {%- else -%}
-	{{- "Page Not Found" ~ separator ~ suffix -}}
+	{{- 'Page not found ' ~ separator ~ ' ' ~ brand -}}
 {%- endif -%}

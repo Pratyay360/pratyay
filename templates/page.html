@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="page-document">
+	<header class="page-header">
+		<h1>{{ page.title }}</h1>
+		{%- if page.description %}<p>{{ page.description }}</p>{% endif %}
+		{%- if config.extra?.goatcounter %}
+		<p class="page-meta">
+			{%- set views_path = page.path %}
+			{%- include "partials/view-count.html" %}
+		</p>
+		{%- endif %}
+	</header>
+	{%- include "partials/statements.html" -%}
+	{%- if page?.extra?.toc and not page?.extra?.toc_sidebar %}
+		{%- include "partials/toc.html" -%}
+	{%- endif %}
+	<div class="page-content">
+		{{ page.content | safe }}
+	</div>
+</article>
+
+{%- if page.extra?.comments %}
+<section class="comments" aria-labelledby="comments-title" data-pagefind-ignore="all">
+	<h2 id="comments-title">Discussion</h2>
+	<p class="comments-status" role="status">Loading discussion…</p>
+	<div class="giscus"></div>
+	<script src="https://giscus.app/client.js"
+		data-repo="Pratyay360/blogs_md"
+		data-repo-id="R_kgDOT8dZcw"
+		data-category="Announcements"
+		data-category-id="DIC_kwDOT8dZc84DHjwl"
+		data-mapping="pathname"
+		data-strict="0"
+		data-reactions-enabled="1"
+		data-emit-metadata="1"
+		data-input-position="top"
+		data-theme="preferred_color_scheme"
+		data-lang="{{ lang | replace(from='zh-Hans', to='zh-CN') | replace(from='pt-BR', to='pt') }}"
+		data-loading="lazy"
+		crossorigin="anonymous"
+		async></script>
+	<script src="{{ get_url(path='js/giscus-theme.js') }}" defer></script>
+</section>
+{%- endif %}
+{% endblock content %}

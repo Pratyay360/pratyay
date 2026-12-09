@@ -2,79 +2,30 @@
 
 {% block content %}
 {%- set date_format = <translate key="date_format" default="%B %d, %Y" language_strings /> -%}
-
-{%- if paginator?.pages -%}
-	{%- set number_of_posts = paginator.total_pages -%}
-{%- elif section?.pages -%}
-	{%- set number_of_posts = section.pages | length -%}
-{%- else -%}
-	{%- set number_of_posts = 0 -%}
-{%- endif -%}
-
-<h1>{{ section.title }}</h1>
-
-{{ section.content | safe }}
-
-<p>
-	<small>
-		{%- if config.taxonomies | length > 0 -%}
-		    {%- for taxon in config.taxonomies -%}
-			    <a href="{{- get_url(path=taxon.name, lang=lang) | lower -}}">
-					{{ <translate key="filter_by_taxon" default="Filter by $TAXON" language_strings /> | replace(from="$TAXON", to=taxon.name) }}
-			    </a>
-			    <br />
-			{%- endfor %}
+<header class="page-header archive-header">
+	<h1>{{ section.title }}</h1>
+	{%- if section.description %}<p>{{ section.description }}</p>{% endif %}
+	<div class="archive-tools">
+		{%- if config.taxonomies | length > 0 %}
+		<a href="{{ get_url(path='tags/', lang=lang) ~ '/' }}">{{ <translate key="browse_by_tag" default="Browse by tag" language_strings /> }}</a>
 		{%- endif %}
-		{{ <translate key="posts" number={number_of_posts} default="$NUMBER posts in total" language_strings /> }}
-	</small>
-</p>
+		{%- if section?.pages %}<span>{{ section.pages | length }} articles</span>{% endif %}
+	</div>
+</header>
 
-<h2 class="visually-hidden">Posts</h2>
+{%- if section.content %}
+<div class="archive-content">
+	{{ section.content | safe }}
+</div>
+{%- endif %}
+
 {% include "partials/articles.html" %}
 
-{%- if paginator?.pages -%}
-	<nav id="paginator" aria-label="Pagination">
-		{%- if paginator.first != current_url -%}
-			<a id="paginator-first" href="{{ paginator.first }}" title="{{ <translate key='first' default='First' language_strings /> }}">
-				<i class="icon"></i>
-			</a>
-		{% else %}
-			<span id="paginator-first" title="{{ <translate key='first' default='First' language_strings /> }}">
-				<i class="icon"></i>
-			</span>
-		{%- endif -%}
-
-		{%- if paginator.previous -%}
-			<a id="paginator-previous" href="{{ paginator.previous }}" title="{{ <translate key='previous' default='Previous' language_strings /> }}">
-				<i class="icon"></i>
-			</a>
-		{% else %}
-			<span id="paginator-previous" title="{{ <translate key='previous' default='Previous' language_strings /> }}">
-				<i class="icon"></i>
-			</span>
-		{%- endif -%}
-
-		<span id="paginator-counter">{{ paginator.current_index }}/{{ paginator.number_pagers }}</span>
-
-		{%- if paginator.next -%}
-			<a id="paginator-next" href="{{ paginator.next }}" title="{{ <translate key='next' default='Next' language_strings /> }}">
-				<i class="icon"></i>
-			</a>
-		{% else %}
-			<span id="paginator-next" title="{{ <translate key='next' default='Next' language_strings /> }}">
-				<i class="icon"></i>
-			</span>
-		{%- endif -%}
-
-		{%- if paginator.last != current_url -%}
-			<a id="paginator-last" href="{{ paginator.last }}" title="{{ <translate key='last' default='Last' language_strings /> }}">
-				<i class="icon"></i>
-			</a>
-		{% else %}
-			<span id="paginator-last" title="{{ <translate key='last' default='Last' language_strings /> }}">
-				<i class="icon"></i>
-			</span>
-		{%- endif -%}
-	</nav>
-{%- endif -%}
+{%- if paginator?.pages %}
+<nav id="paginator" aria-label="Pagination">
+	{%- if paginator.previous %}<a href="{{ paginator.previous }}">Previous page</a>{% endif %}
+	<span>Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+	{%- if paginator.next %}<a href="{{ paginator.next }}">Next page</a>{% endif %}
+</nav>
+{%- endif %}
 {% endblock content %}
