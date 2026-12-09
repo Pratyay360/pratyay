@@ -14,7 +14,7 @@ generate_robots_txt = false
 build_search_index = true
 
 taxonomies = [{ name = "tags", feed = true }]
-skip_content_templating = ["blog/**", "devlog/**", "notes/**"]
+skip_content_templating = ["blog/**", "devlog/**", "notes/**" ]
 
 [markdown]
 render_emoji = true

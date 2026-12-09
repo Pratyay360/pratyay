@@ -97,12 +97,23 @@ function processFile(filePath) {
 	return true;
 }
 
+function collectMarkdownFiles(dir) {
+	const files = [];
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const full = path.join(dir, entry.name);
+		if (entry.isDirectory()) {
+			files.push(...collectMarkdownFiles(full));
+		} else if (entry.isFile() && entry.name.endsWith(".md") && entry.name !== "_index.md") {
+			files.push(full);
+		}
+	}
+	return files;
+}
+
 let processed = 0;
 for (const dir of CONTENT_DIRS) {
 	if (!fs.existsSync(dir)) continue;
-	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-		if (!entry.isFile() || !entry.name.endsWith(".md") || entry.name === "_index.md") continue;
-		const full = path.join(dir, entry.name);
+	for (const full of collectMarkdownFiles(dir)) {
 		if (processFile(full)) processed++;
 	}
 }

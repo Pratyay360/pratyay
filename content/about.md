@@ -6,4 +6,4 @@ authors = ["Pratyay Mustafi"]
 draft = false
 +++
 
-Pratyay Mustafi A passionate 
+Pratyay Mustafi A passionate developer and a professional amature.
