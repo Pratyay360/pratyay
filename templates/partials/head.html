@@ -11,10 +11,8 @@
 	{%- set is_noindex = page?.extra?.noindex or section?.extra?.noindex or not current_path -%}
 	{%- if is_noindex %}
 		<meta name="robots" content="noindex, nofollow" />
-	{%- elif is_thin_tag %}
-		<meta name="robots" content="noindex, follow" />
 	{%- else %}
-		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 		<link rel="canonical" href="{{ current_url | default(value='/') | safe }}" />
 	{%- endif %}
 
