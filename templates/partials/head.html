@@ -241,7 +241,7 @@
 	{%- endif %}
 
 	{%- if current_path and current_path != "/" and not is_noindex and not is_thin_tag %}
-		{%- set crumbs = current_path | trim(chars="/") | split(pat="/") -%}
+		{%- set crumbs = current_path | split(pat="/") -%}
 		{%- if page is defined and page.title -%}
 			{%- set leaf_title = page.title -%}
 		{%- elif section is defined and section.title -%}
@@ -265,29 +265,39 @@
 						"item": {{ get_url(path="/") | json_encode | safe }}
 					}
 					{%- set_global crumb_acc = "" -%}
+					{%- set_global pos = 1 -%}
 					{%- for seg in crumbs -%}
-						{%- set_global crumb_acc = crumb_acc ~ "/" ~ seg -%}
-						{%- if loop.last and leaf_title -%}
-							{%- set crumb_name = leaf_title -%}
-						{%- elif seg == "blog" -%}
-							{%- set crumb_name = "Blog" -%}
-						{%- elif seg == "devlog" -%}
-							{%- set crumb_name = "Devlog" -%}
-						{%- elif seg == "notes" -%}
-							{%- set crumb_name = "Notes" -%}
-						{%- elif seg == "contactme" -%}
-							{%- set crumb_name = "Contact" -%}
-						{%- else -%}
-							{%- set crumb_name = seg | capitalize -%}
+						{%- if seg -%}
+							{%- set_global crumb_acc = crumb_acc ~ "/" ~ seg -%}
+							{%- set_global pos = pos + 1 -%}
+							{%- set is_current = false -%}
+							{%- if crumb_acc ~ "/" == current_path or crumb_acc == current_path -%}
+								{%- set is_current = true -%}
+							{%- endif -%}
+							{%- if is_current and leaf_title -%}
+								{%- set crumb_name = leaf_title -%}
+							{%- elif seg == "blog" -%}
+								{%- set crumb_name = "Blog" -%}
+							{%- elif seg == "devlog" -%}
+								{%- set crumb_name = "Devlog" -%}
+							{%- elif seg == "notes" -%}
+								{%- set crumb_name = "Notes" -%}
+							{%- elif seg == "contactme" -%}
+								{%- set crumb_name = "Contact" -%}
+							{%- else -%}
+								{%- set crumb_name = seg | capitalize -%}
+							{%- endif -%}
+						,{
+							"@type": "ListItem",
+							"position": {{ pos }},
+							"name": {{ crumb_name | json_encode | safe }},
+							{%- if is_current -%}
+							"item": {{ current_url | json_encode | safe }}
+							{%- else -%}
+							"item": {{ get_url(path=crumb_acc, trailing_slash=true) | json_encode | safe }}
+							{%- endif -%}
+						}
 						{%- endif -%}
-					,{
-						"@type": "ListItem",
-						"position": {{ loop.index + 1 }},
-						"name": {{ crumb_name | json_encode | safe }}
-						{%- if not loop.last %},
-						"item": {{ get_url(path=crumb_acc ~ "/") | json_encode | safe }}
-						{%- endif %}
-					}
 					{%- endfor %}
 				]
 			}
