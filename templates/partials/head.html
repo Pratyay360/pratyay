@@ -111,14 +111,6 @@
 		{%- set scripts = [...scripts, "katex.min.js", "auto-render.min.js", "katex-init.js"] %}
 	{%- endif %}
 
-	{%- if config.build_search_index %}
-		{%- if config.search.index_format == "elasticlunr_json" -%}
-			{%- set scripts = [...scripts, "elasticlunr.min.js", "search-elasticlunr.js"] %}
-		{%- elif config.search.index_format == "fuse_json" -%}
-			{%- set scripts = [...scripts, "fuse.js", "search-fuse.js"] %}
-		{%- endif -%}
-	{%- endif %}
-
 	{%- if config.extra.nav?.show_theme_switcher %}
 		{%- set scripts = [...scripts, "theme-switcher.js"] %}
 	{%- endif %}

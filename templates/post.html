@@ -109,7 +109,7 @@
 	</nav>
 </article>
 
-<div id="applause"></div>
+<div id="applause" data-url="{{ page.permalink | safe }}"></div>
 
 <script type="module">
 	let initialized = false;
@@ -120,28 +120,31 @@
 		initialized = true;
 		observer.disconnect();
 
-		const css = document.createElement("link");
-		css.rel = "stylesheet";
-		css.href = "https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.css";
-		document.head.appendChild(css);
+		try {
+			const css = document.createElement("link");
+			css.rel = "stylesheet";
+			css.href = "https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.css";
+			document.head.appendChild(css);
 
-		await new Promise((resolve, reject) => {
-			const s = document.createElement("script");
-			s.type = "module";
-			s.src = "https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.js";
-			s.onload = resolve;
-			s.onerror = reject;
-			document.head.appendChild(s);
-		});
+			await new Promise((resolve, reject) => {
+				const s = document.createElement("script");
+				s.type = "module";
+				s.src = "https://cdn.jsdelivr.net/npm/applause-button/dist/applause-button.js";
+				s.onload = resolve;
+				s.onerror = reject;
+				document.head.appendChild(s);
+			});
 
-		const button = document.createElement("applause-button");
-		button.setAttribute("color", "#81321c");
-		button.setAttribute("multiclap", "");
-		button.style.margin = "1.5rem auto";
-		button.style.display = "block";
+			const button = document.createElement("applause-button");
+			button.setAttribute("url", root.dataset.url || window.location.href);
+			button.setAttribute("color", "#81321c");
+			button.setAttribute("multiclap", "true");
 
-		root.appendChild(button);
-	});
+			root.appendChild(button);
+		} catch {
+			root.classList.add("is-unavailable");
+		}
+	}, { rootMargin: "200px" });
 
 	observer.observe(root);
 </script>
@@ -170,14 +173,50 @@
 </section>
 {%- endif %}
 
-<div class="article-engage">
-	<a href="https://github.com/Pratyay360/blogs_md/issues/1" target="_blank" rel="noopener noreferrer" class="github-subscribe-btn">Subscribe on GitHub</a>
+<aside class="article-engage" aria-label="Subscribe and discuss">
+	<p class="article-engage-note">Follow new posts via GitHub notifications or RSS.</p>
+	<div class="article-engage-actions">
+		<a href="https://github.com/Pratyay360/blogs_md/issues/1" target="_blank" rel="noopener noreferrer" class="github-subscribe-btn">Subscribe on GitHub</a>
+		<a href="{{ get_url(path='rss.xml') | safe }}" class="article-engage-rss">RSS feed</a>
+	</div>
+	<div class="diffblog-embed" data-url="{{ page.permalink | safe }}"></div>
+</aside>
 
-	<script id="diffblog-plugin-script" src="https://diff.blog/static/js/diffblog_plugin_v1.js"></script>
-	<script>
-		DiffBlog("8xkngxztzpa2mjpizgiffb4mvz8xggr3crpoayzak9bniw465p");
-	</script>
-</div>
+<script type="module">
+	const diffblogRoot = document.querySelector(".diffblog-embed");
+	if (diffblogRoot) {
+		let loaded = false;
+		const observer = new IntersectionObserver(async ([entry]) => {
+			if (!entry.isIntersecting || loaded) return;
+			loaded = true;
+			observer.disconnect();
+
+			try {
+				await new Promise((resolve, reject) => {
+					const s = document.createElement("script");
+					s.id = "diffblog-plugin-script";
+					s.src = "https://diff.blog/static/js/diffblog_plugin_v1.js";
+					s.onload = resolve;
+					s.onerror = reject;
+					diffblogRoot.appendChild(s);
+				});
+
+				if (typeof window.DiffBlog === "function") {
+					window.DiffBlog(
+						"8xkngxztzpa2mjpizgiffb4mvz8xggr3crpoayzak9bniw465p",
+						diffblogRoot.dataset.url || window.location.href,
+					);
+				} else {
+					diffblogRoot.hidden = true;
+				}
+			} catch {
+				diffblogRoot.hidden = true;
+			}
+		}, { rootMargin: "200px" });
+
+		observer.observe(diffblogRoot);
+	}
+</script>
 
 {%- if page?.lower or page?.higher %}
 <nav id="post-nav" aria-label="Adjacent articles">
