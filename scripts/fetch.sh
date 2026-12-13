@@ -6,14 +6,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 REPO_URL="${BLOGS_MD_REPO:-https://github.com/Pratyay360/blogs_md.git}"
-TMP_CLONE_DIR=""
-
-cleanup() {
-	if [ -n "$TMP_CLONE_DIR" ] && [ -d "$TMP_CLONE_DIR" ]; then
-		rm -rf "$TMP_CLONE_DIR"
-	fi
-}
-trap cleanup EXIT
+CACHE_DIR="${BLOGS_MD_CACHE_DIR:-$ROOT_DIR/.cache/blogs_md}"
 
 resolve_source_dir() {
 	if [ -n "${BLOGS_MD_DIR:-}" ]; then
@@ -26,10 +19,27 @@ resolve_source_dir() {
 		return 1
 	fi
 
-	TMP_CLONE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/blogs_md.XXXXXX")"
-	local clone_err
-	if clone_err="$(git clone --depth 1 "$REPO_URL" "$TMP_CLONE_DIR" 2>&1)"; then
-		printf '%s\n' "$TMP_CLONE_DIR"
+	local git_err=""
+	if [ -d "$CACHE_DIR/.git" ]; then
+		git -C "$CACHE_DIR" remote set-url origin "$REPO_URL" 2>/dev/null || true
+		if git_err="$(git -C "$CACHE_DIR" fetch --depth 1 origin 2>&1)" &&
+			git_err="$(git -C "$CACHE_DIR" reset --hard FETCH_HEAD 2>&1)" &&
+			[ -d "$CACHE_DIR/content" ]; then
+			printf '%s\n' "$CACHE_DIR"
+			return 0
+		fi
+		if [ -d "$CACHE_DIR/content" ]; then
+			echo "Warning: failed to update cached $REPO_URL; using existing cache at $CACHE_DIR." >&2
+			printf '%s\n' "$CACHE_DIR"
+			return 0
+		fi
+		rm -rf "$CACHE_DIR"
+	fi
+
+	rm -rf "$CACHE_DIR"
+	mkdir -p "$(dirname "$CACHE_DIR")"
+	if git_err="$(git clone --depth 1 "$REPO_URL" "$CACHE_DIR" 2>&1)"; then
+		printf '%s\n' "$CACHE_DIR"
 		return 0
 	fi
 
@@ -40,7 +50,7 @@ resolve_source_dir() {
 	fi
 
 	echo "Error: failed to clone $REPO_URL and no local blogs_md/content directory found." >&2
-	printf '%s\n' "$clone_err" >&2
+	printf '%s\n' "$git_err" >&2
 	return 1
 }
 

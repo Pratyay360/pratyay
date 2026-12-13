@@ -1,4 +1,5 @@
 .wrangler/
+.cache/
 public
 .commandcode/taste/
 content/blog/**

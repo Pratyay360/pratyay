@@ -41,7 +41,7 @@
 		data-loading="lazy"
 		crossorigin="anonymous"
 		async></script>
-	<script src="{{ get_url(path='js/giscus-theme.js') }}" defer></script>
+	<script src="{{ get_url(path='js/giscus-theme.js', cachebust=true) }}" defer></script>
 </section>
 {%- endif %}
 {% endblock content %}

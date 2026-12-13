@@ -82,14 +82,18 @@
 
 	{%- if not config.extra?.debug?.no_styles %}
 		{%- for style in styles %}
-			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
+			{%- if style is matching(pat='^https?://') %}
+				<link type="text/css" rel="stylesheet" href="{{ style | safe }}" />
+			{%- else %}
+				<link type="text/css" rel="stylesheet" href="{{ get_url(path=style, cachebust=true) | safe }}" />
+			{%- endif %}
 		{%- endfor %}
 
 		{%- if config.markdown?.highlighting and config.markdown.highlighting.light_theme and config.markdown.highlighting.dark_theme %}
-			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo-light.css') }}" media="(prefers-color-scheme: light)" />
-			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}" media="(prefers-color-scheme: dark)" />
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo-light.css', cachebust=true) }}" media="(prefers-color-scheme: light)" />
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo-dark.css', cachebust=true) }}" media="(prefers-color-scheme: dark)" />
 		{%- elif config.markdown?.highlighting and config.markdown.highlighting.theme %}
-			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo.css') }}" />
+			<link type="text/css" rel="stylesheet" href="{{ get_url(path='giallo.css', cachebust=true) }}" />
 		{%- endif %}
 	{%- endif %}
 
@@ -135,12 +139,18 @@
 
 	{%- if scripts | length > 0 %}
 		{%- for script in scripts %}
-			<script type="text/javascript" defer {% if script == "count.js" %}data-goatcounter="https://{{ config.extra.goatcounter.user }}.{{ config.extra.goatcounter?.host | default(value='goatcounter.com') }}/count"{% endif %} src="{{ get_url(path=script) | safe }}"></script>
+			{%- if script is matching(pat='^https?://') %}
+			<script type="text/javascript" defer src="{{ script | safe }}"></script>
+			{%- else %}
+			<script type="text/javascript" defer {% if script == "count.js" %}data-goatcounter="https://{{ config.extra.goatcounter.user }}.{{ config.extra.goatcounter?.host | default(value='goatcounter.com') }}/count"{% endif %} src="{{ get_url(path=script, cachebust=true) | safe }}"></script>
+			{%- endif %}
 		{%- endfor %}
 	{%- endif %}
 
+	{%- if current_path and current_path == "/search/" %}
 	<link rel="stylesheet" href="{{ get_url(path='pagefind/pagefind-component-ui.css') | safe }}" />
 	<script src="{{ get_url(path='pagefind/pagefind-component-ui.js') }}" type="module"></script>
+	{%- endif %}
 
 	{%- if page?.extra?.banner %}
 		{%- set og_image = current_url ~ page.extra.banner -%}
