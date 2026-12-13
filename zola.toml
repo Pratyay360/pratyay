@@ -51,6 +51,7 @@ links = [
 	{ url = "@/blog/_index.md", name = "Blog" },
 	{ url = "@/devlog/_index.md", name = "Devlog" },
 	{ url = "@/notes/_index.md", name = "Notes" },
+	{ url = "https://pratyay360.github.io/", name = "Projects" },
 	{ url = "/tags/", name = "Tags" },
 	{ url = "@/about.md", name = "About" },
 	{ url = "@/contactme.md", name = "Contact Me" },
