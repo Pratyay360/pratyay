@@ -1,7 +1,7 @@
 +++
 title = "Contact"
 description = "Ways to reach Pratyay Mustafi via email, contact form, GitHub, Mastodon, LinkedIn, and other social profiles."
-date = 2026-01-01T00:00:00Z
+date = "2026-01-01T00:00:00Z"
 authors = ["Pratyay Mustafi"]
 draft = false
 +++
@@ -19,6 +19,6 @@ Don't hesitate to drop a little message, I'm looking to learn alot from people.
 - [Mastodon](https://mastodon.social/@realpratyay): Mastodon
 - [Twitter](https://x.com/realpratyay): Twitter
 - [Bluesky](https://bsky.app/profile/pratyaymustafi.bsky.social): Bluesky
-- [Resume](https://www.dropbox.com/scl/fo/1wtu0usazywvp64y7kcbq/ABvH9jWZGzaGdfMP38mkMcE?rlkey=lyfzar4bw3trg9k47hpt66k9w&st=fha8i1o1&dl=0): Also you can refer me to your company
+- [Resume](https://www.dropbox.com/scl/fo/1wtu0usazywvp64y7kcbq/ABvH9jWZGzaGdfMP38mkMcE?rlkey=lyfzar4bw3trg9k47hpt66k9w&st=fha8i1o1&dl=0): Resume
 - [Support Me](https://upi.pratyay.online): Support Me (financially)
 - [Buy Me a Coffee](https://buymeacoffee.com/Pratyay360): Buy Me a Coffee

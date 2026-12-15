@@ -1794,10 +1794,18 @@ figcaption {
 	gap: 0.15rem;
 }
 
-#site-footer #external-links .icon {
+#site-footer #external-links :is(.icon, i) {
 	flex: 0 0 auto;
 	width: 1.05rem;
 	height: 1.05rem;
+}
+
+#site-footer #external-links a i:not(.icon) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.05rem;
+	line-height: 1;
 }
 
 #site-footer #external-links a span {
@@ -2221,12 +2229,12 @@ figcaption {
 	display: inline-block;
 	margin: 0 auto;
 	width: 72px;
-	height: auto !important;
+	height: auto;
 	vertical-align: middle;
 }
 
 #applause applause-button .style-root {
-	--main-color: var(--applause-color) !important;
+	--main-color: var(--applause-color);
 	width: 72px;
 	height: auto;
 }

@@ -9,6 +9,6 @@
 	<p class="not-found-code">404</p>
 	<h1>{{ <translate key="not_found_title" default="Page not found" language_strings /> }}</h1>
 	<p>{{ <translate key="not_found_message" default="The requested page does not exist or has moved." language_strings /> }}</p>
-	<a class="not-found-link" href="{{ get_url(path='/', lang=lang) }}">{{ <translate key="return_to_journal" default="Return to the journal" language_strings /> }}</a>
+	<a class="not-found-link" href="{{ get_url(path='/', lang=lang, trailing_slash=true) }}">{{ <translate key="return_to_journal" default="Return to the journal" language_strings /> }}</a>
 </section>
 {% endblock content %}

@@ -4,7 +4,7 @@
 			{{ <translate key="skip_to_content" default="Skip to Main Content" language_strings /> }}
 		</a>
 		<div class="nav-row">
-			<a class="site-brand" href="{{ get_url(path='/', lang=lang) }}"{% if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path='/', lang=lang) | trim_end(pat='/') | safe %} aria-current="page"{% endif %}>
+			<a class="site-brand" href="{{ get_url(path='/', lang=lang, trailing_slash=true) }}"{% if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path='/', lang=lang) | trim_end(pat='/') | safe %} aria-current="page"{% endif %}>
 				<span>Pratyay</span>
 				<small>Mustafi</small>
 			</a>
@@ -31,7 +31,7 @@
 					{%- elif link.url is matching(pat='^https?://') %}
 					<li><a href="{{ link.url }}" rel="{{ rel_attributes }}" class="external">{{ <translate key={link.name} default={link.name} language_strings /> }}</a></li>
 					{%- else %}
-					<li><a href="{{ get_url(path=link.url, lang=lang) }}"{% if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe %} class="active" aria-current="page"{% endif %}>{{ <translate key={link.name} default={link.name} language_strings /> }}</a></li>
+					<li><a href="{{ get_url(path=link.url, lang=lang, trailing_slash=true) }}"{% if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe %} class="active" aria-current="page"{% endif %}>{{ <translate key={link.name} default={link.name} language_strings /> }}</a></li>
 					{%- endif %}
 				{%- endfor %}
 			</ul>

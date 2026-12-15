@@ -4,16 +4,23 @@
 
 {%- if current_url is defined and current_url == home_url -%}
 	{{- config.title ~ ' | Linux, Dotfiles & Tech Blog' -}}
-{%- elif title is defined and title -%}
-	{{- title ~ ' ' ~ separator ~ ' ' ~ brand -}}
-{%- elif page is defined and page.title -%}
-	{{- page.title ~ ' ' ~ separator ~ ' ' ~ brand -}}
-{%- elif section is defined and section.title -%}
-	{{- section.title ~ ' ' ~ separator ~ ' ' ~ brand -}}
-{%- elif term is defined and term.name -%}
-	{{- 'Posts tagged “' ~ term.name ~ '” ' ~ separator ~ ' ' ~ brand -}}
-{%- elif taxonomy is defined and taxonomy.name -%}
-	{{- (taxonomy.name | capitalize) ~ ' ' ~ separator ~ ' ' ~ brand -}}
 {%- else -%}
-	{{- 'Page not found ' ~ separator ~ ' ' ~ brand -}}
+	{%- if title is defined and title -%}
+		{%- set base_title = title -%}
+	{%- elif page is defined and page.title -%}
+		{%- set base_title = page.title -%}
+	{%- elif section is defined and section.title -%}
+		{%- set base_title = section.title -%}
+	{%- elif term is defined and term.name -%}
+		{%- set base_title = 'Posts tagged “' ~ term.name ~ '”' -%}
+	{%- elif taxonomy is defined and taxonomy.name -%}
+		{%- set base_title = taxonomy.name | capitalize -%}
+	{%- else -%}
+		{%- set base_title = 'Page not found' -%}
+	{%- endif -%}
+	{%- if (base_title ~ ' ' ~ separator ~ ' ' ~ brand) | length > 60 -%}
+		{{- base_title -}}
+	{%- else -%}
+		{{- base_title ~ ' ' ~ separator ~ ' ' ~ brand -}}
+	{%- endif -%}
 {%- endif -%}

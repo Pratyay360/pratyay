@@ -1,7 +1,7 @@
 <footer id="site-footer" data-pagefind-ignore>
 	<div class="footer-shell">
 		<div class="footer-intro">
-			<a class="footer-brand" href="{{ get_url(path='/', lang=lang) }}">{{ config.extra.brand | default(value=config.title) }}</a>
+			<a class="footer-brand" href="{{ get_url(path='/', lang=lang, trailing_slash=true) }}">{{ config.extra.brand | default(value=config.title) }}</a>
 			<p>{{ config.description }}</p>
 		</div>
 
@@ -13,7 +13,7 @@
 					{%- if link.url is matching(pat='^https?://') %}
 					<a href="{{ link.url }}" rel="{{ rel_attributes }}" class="external">{{ <translate key={link.name} default={link.name} language_strings /> }}</a>
 					{%- else %}
-					<a href="{{ get_url(path=link.url, lang=lang) }}"{% if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe %} class="active" aria-current="page"{% endif %}>{{ <translate key={link.name} default={link.name} language_strings /> }}</a>
+					<a href="{{ get_url(path=link.url, lang=lang, trailing_slash=true) }}"{% if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe %} class="active" aria-current="page"{% endif %}>{{ <translate key={link.name} default={link.name} language_strings /> }}</a>
 					{%- endif %}
 				</li>
 				{%- endfor %}
@@ -26,7 +26,11 @@
 			{%- for link in config.extra.footer?.socials %}
 			<li>
 				<a href="{{ link.url | safe }}" rel="{% if rel_attributes %}{{ rel_attributes }} {% endif %}me">
+					{%- if link.icon is starting_with(pat="%3Csvg") %}
 					<i class="icon" aria-hidden="true" style='--icon: url("data:image/svg+xml,{{ link.icon }}")'></i>
+					{%- else %}
+					<i class="{{ link.icon }}" aria-hidden="true"></i>
+					{%- endif %}
 					<span>{{ link.name }}</span>
 				</a>
 			</li>
@@ -46,7 +50,7 @@
 		<div class="footer-widgets">
 			<div class="footer-buttons">
 				<a href="https://notbyai.fyi/" rel="{{ rel_attributes }}"><img src="{{ get_url(path='buttons/by_human.svg', cachebust=true) | safe }}" alt="By Human" width="97" height="31" loading="lazy" decoding="async" /></a>
-				<a href="{{ get_url(path='blog/') | safe }}"><img src="{{ get_url(path='buttons/blogs.webp', cachebust=true) | safe }}" alt="Blogs button" width="80" height="15" loading="lazy" decoding="async" /></a>
+				<a href="{{ get_url(path='/blog/', trailing_slash=true) | safe }}"><img src="{{ get_url(path='buttons/blogs.webp', cachebust=true) | safe }}" alt="Blogs button" width="80" height="15" loading="lazy" decoding="async" /></a>
 				<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license {{ rel_attributes }}"><img src="{{ get_url(path='buttons/cc.webp', cachebust=true) | safe }}" alt="Creative Commons" width="88" height="31" loading="lazy" decoding="async" /></a>
 				<span><img src="{{ get_url(path='buttons/eyes.webp', cachebust=true) | safe }}" alt="Eyes icon" width="88" height="31" loading="lazy" decoding="async" /></span>
 				<a href="https://fedoraproject.org/" rel="{{ rel_attributes }}"><img src="{{ get_url(path='buttons/fedora.webp', cachebust=true) | safe }}" alt="Fedora Project" width="88" height="31" loading="lazy" decoding="async" /></a>
@@ -56,7 +60,7 @@
 				<img src="{{ get_url(path='buttons/nosmoking.webp', cachebust=true) | safe }}" alt="No Smoking" width="88" height="31" loading="lazy" decoding="async" />
 				<a href="https://app.youform.com/forms/8kgi7jvm" rel="{{ rel_attributes }}"><img src="{{ get_url(path='buttons/contact.webp', cachebust=true) | safe }}" alt="Contact form" width="88" height="31" loading="lazy" decoding="async" /></a>
 				<a href="https://buymeacoffee.com/Pratyay360" rel="{{ rel_attributes }}"><img src="{{ get_url(path='buttons/buymeacoffee.svg', cachebust=true) | safe }}" alt="Buy Me A Coffee" width="88" height="31" loading="lazy" decoding="async" /></a>
-				<a href="{{ get_url(path='privacy/') | safe }}" aria-label="Privacy Policy"><img src="https://i.ibb.co/8L65RRQB/my-badge.gif" alt="Privacy Policy badge" width="88" height="31" loading="lazy" decoding="async" /></a>
+				<a href="{{ get_url(path='/privacy/', trailing_slash=true) | safe }}" aria-label="Privacy Policy"><img src="https://i.ibb.co/8L65RRQB/my-badge.gif" alt="Privacy Policy badge" width="88" height="31" loading="lazy" decoding="async" /></a>
 			</div>
 			<div id="wcb" class="carbonbadge"></div>
 			<div>

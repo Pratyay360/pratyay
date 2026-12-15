@@ -1,6 +1,5 @@
 [tools]
 "github:neurocyte/flow" = "latest"
-node = "24"
 "npm:surge" = "latest"
 bun = "latest"
 "npm:pagefind" = "latest"
@@ -8,6 +7,7 @@ biome = "latest"
 prettier = "latest"
 crush = "latest"
 zola = "latest"
+node = "latest"
 # wrangler = { version = "latest", allow_builds = ["esbuild", "sharp", "workerd"] }
 
 [settings]

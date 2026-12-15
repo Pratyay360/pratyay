@@ -1,8 +1,6 @@
 +++
 title = "Search"
-description = "Search all posts and notes on Pratyay writes"
-date = 2026-05-28T17:31:00-04:00
-authors = ["Pratyay Mustafi"]
+description = "Search every blog post, devlog entry, and release note on Pratyay writes by title, tag, or keyword."
 template = "search.html"
 in_search_index = false
 include_in_feeds = false

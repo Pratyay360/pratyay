@@ -16,11 +16,11 @@
 <article itemscope itemtype="https://schema.org/BlogPosting" class="article-page h-entry">
 	<div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
 		<span itemprop="name">Pratyay Mustafi</span>
-		<link itemprop="url" href="{{ config.base_url }}" />
+		<link itemprop="url" href="{{ config.base_url | safe }}/" />
 	</div>
 	<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
 		<span itemprop="name">Pratyay Mustafi</span>
-		<link itemprop="url" href="{{ config.base_url }}" />
+		<link itemprop="url" href="{{ config.base_url | safe }}/" />
 		<link itemprop="image" href="{{ get_url(path='fanzine.webp') | safe }}" />
 	</div>
 	{%- if page.updated %}
