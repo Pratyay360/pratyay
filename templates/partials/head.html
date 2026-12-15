@@ -264,7 +264,7 @@
 						"@type": "ListItem",
 						"position": 1,
 						"name": "Home",
-						"item": {{ get_url(path="/") | json_encode | safe }}
+						"item": {{ get_url(path="/", trailing_slash=true) | json_encode | safe }}
 					}
 					{%- set_global crumb_acc = "" -%}
 					{%- set_global pos = 1 -%}
