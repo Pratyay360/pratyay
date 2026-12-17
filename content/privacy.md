@@ -5,6 +5,7 @@ date = "2026-11-28T00:00:00Z"
 authors = [ "Pratyay Mustafi" ]
 draft = false
 slug = "privacy"
+tags = [ "pratyay", "privacy", "policy" ]
 +++
 This is a personal blog. This policy explains what information may be processed when you visit the site, interact with its features, or contact me.
 
