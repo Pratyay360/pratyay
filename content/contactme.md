@@ -2,14 +2,14 @@
 title = "Contact"
 description = "Ways to reach Pratyay Mustafi via email, contact form, GitHub, Mastodon, LinkedIn, and other social profiles."
 date = "2026-01-01T00:00:00Z"
-authors = ["Pratyay Mustafi"]
+authors = [ "Pratyay Mustafi" ]
 draft = false
+slug = "contactme"
 +++
-
-Don't hesitate to drop a little message, I'm looking to learn alot from people.
+Don't hesitate to drop a little message, I'm looking to learn a lot from people.
 
 - [drop a message](https://app.youform.com/forms/8kgi7jvm): drop a message
-- [Email](mailto:pratyaymustafi@outlook.com): pratyaymustafi@outlook.com
+- [Email](mailto:pratyaymustafi@outlook.com): [pratyaymustafi@outlook.com](mailto:pratyaymustafi@outlook.com)
 - [GitHub](https://github.com/pratyay360): GitHub
 - [GitLab](https://gitlab.com/pratyay360): GitLab
 - [Codeberg](https://codeberg.org/pratyay360): Codeberg
