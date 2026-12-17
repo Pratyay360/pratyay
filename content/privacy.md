@@ -1,44 +1,58 @@
 +++
 title = "Privacy policy"
-description = "Privacy policy explaining analytics (GoatCounter, GTM, Microsoft Clarity), Giscus comments, and contact data handling on pratyay.online."
-date = 2026-11-28T00:00:00Z
-authors = ["Pratyay Mustafi"]
+description = "Privacy policy for my personal site"
+date = "2026-11-28T00:00:00Z"
+authors = [ "Pratyay Mustafi" ]
 draft = false
+slug = "privacy"
 +++
+This is a personal blog. This policy explains what information may be processed when you visit the site, interact with its features, or contact me.
 
-This is a personal blog. If you have questions about this policy or a privacy request, please use the [contact form](https://app.youform.com/forms/8kgi7jvm).
+If you have questions about this policy or wish to make a privacy request, please use the [contact form](https://app.youform.com/forms/8kgi7jvm).
 
 ## Analytics
 
-The site uses GoatCounter to count page views. Its counter receives the page path for the page you visit.
+This site uses **GoatCounter** to measure page views. The counter receives the page path of the page you visit to help track site traffic.
 
-The homepage also loads Google Tag Manager and Microsoft Clarity. Google Tag Manager manages tags, and the information those tags process depends on the current configuration.
-Microsoft Clarity may process interaction and technical information, such as clicks, scrolling, and browser or device details, according to its settings.
-These services process information under their own privacy terms and retention practices. Their settings may change, so check their policies for current details.
+The homepage also loads **Google Tag Manager** and **Microsoft Clarity**:
 
-## Comments and contact
+- **Google Tag Manager** manages third-party tags. The information processed depends on which tags are configured and enabled.
+- **Microsoft Clarity** may process interaction and technical information, including clicks, scrolling behavior, session activity, and browser or device details, depending on its configuration.
 
-Blog posts load comments through Giscus, which connects to GitHub Discussions. If you use the comment feature,
-GitHub and Giscus may process information about your visit and any comments you submit under their own policies.
-You can also email me directly. I use email messages to reply and keep them only as long as needed for the conversation or related obligations.
+These services operate under their respective privacy policies and data-retention practices. Their practices and configurations may change over time.
 
-## Cookies and similar technologies
+## Comments and Contact
 
-The analytics and comment services may use cookies or similar technologies under their own settings. You can manage cookies through your browser.
-Blocking them may affect third party features. This site does not currently provide a separate cookie preference or analytics opt out control.
+Comments on blog posts are powered by **Giscus**, which connects to **GitHub Discussions**.
 
-## Retention and security
+When you use the comment feature, GitHub and Giscus may process information about your visit and the content you submit. This information is handled according to their respective privacy policies.
 
-Each service sets its own retention practices for information it processes. I do not set a separate retention period for analytics or comments.
-I keep email messages only as long as needed to respond and handle related follow-up.
+You can also contact me through the [contact form](https://app.youform.com/forms/8kgi7jvm). Information you provide is used to respond to your inquiry and handle any related follow-up.
 
-I take reasonable steps to protect information, but no website or online transmission method can be guaranteed completely secure.
+## Cookies and Similar Technologies
 
-## Privacy requests
+Analytics and comment services may use cookies or similar technologies depending on their individual configurations.
 
-To ask a question or make a request about information you have sent me, please use the [contact form](https://app.youform.com/forms/8kgi7jvm).
-Requests are handled in line with the laws that apply.
+You can manage or block cookies through your browser settings. However, doing so may affect the functionality of third-party features.
 
-## Changes
+This site does not currently provide a separate cookie preference or analytics opt-out control.
 
-I may update this policy if the site or its services change. The latest version will appear on this page with a revised date.
+## Data Retention and Security
+
+Third-party services determine their own data-retention practices for the information they process. I do not establish separate retention periods for analytics or comments.
+
+Information submitted through the contact form is retained only for as long as necessary to respond to your inquiry and handle related matters.
+
+I take reasonable measures to protect the information you share. However, no website or method of online transmission can be guaranteed to be completely secure.
+
+## Privacy Requests
+
+If you have questions about the information you have provided or wish to request its deletion, please use the [contact form](https://app.youform.com/forms/8kgi7jvm).
+
+Requests will be handled in accordance with applicable laws.
+
+## Policy Updates
+
+I may update this policy when the website, its features, or the services it uses change.
+
+The latest version of this policy, along with its revision date, will always be available on this page.
