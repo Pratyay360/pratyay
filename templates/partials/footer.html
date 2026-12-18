@@ -60,7 +60,7 @@
 				<img src="{{ get_url(path='buttons/nosmoking.webp', cachebust=true) | safe }}" alt="No Smoking" width="88" height="31" loading="lazy" decoding="async" />
 				<a href="https://app.youform.com/forms/8kgi7jvm" rel="{{ rel_attributes }}"><img src="{{ get_url(path='buttons/contact.webp', cachebust=true) | safe }}" alt="Contact form" width="88" height="31" loading="lazy" decoding="async" /></a>
 				<a href="https://buymeacoffee.com/Pratyay360" rel="{{ rel_attributes }}"><img src="{{ get_url(path='buttons/buymeacoffee.svg', cachebust=true) | safe }}" alt="Buy Me A Coffee" width="88" height="31" loading="lazy" decoding="async" /></a>
-				<a href="{{ get_url(path='/privacy/', trailing_slash=true) | safe }}" aria-label="Privacy Policy"><img src="https://i.ibb.co/8L65RRQB/my-badge.gif" alt="Privacy Policy badge" width="88" height="31" loading="lazy" decoding="async" /></a>
+				<a href="{{ get_url(path='/privacy/', trailing_slash=true) | safe }}" aria-label="Privacy Policy"><img src="{{ get_url(path='buttons/my-badge.gif', cachebust=true) | safe }}" alt="Privacy Policy badge" width="88" height="31" loading="lazy" decoding="async" /></a>
 			</div>
 			<div id="wcb" class="carbonbadge"></div>
 			<div>
@@ -68,5 +68,14 @@
 			</div>
 		</div>
 	</div>
+
+		<script type="text/javascript">
+			(function(c,l,a,r,i,t,y){
+				c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+				t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+				y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+			})(window, document, "clarity", "script", "z1cwuajayp");
+		</script>
 </footer>
+
 <img src="https://pratyay.goatcounter.com/count?p={{ current_path | default(value='/404.html') }}" alt="" width="1" height="1" decoding="async" class="tracking-pixel" loading="lazy" />

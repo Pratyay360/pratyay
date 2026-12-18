@@ -44,9 +44,9 @@ show_share_button = true
 show_backlinks = false
 
 [extra.nav]
-show_feed = false
+show_feed = true
 show_theme_switcher = true
-show_repo = false
+show_repo = true
 links = [
 	{ url = "@/blog/_index.md", name = "Blog" },
 	{ url = "@/devlog/_index.md", name = "Devlog" },
@@ -59,7 +59,7 @@ links = [
 [extra.footer]
 show_copyright = true
 show_powered_by = true
-show_source = false
+show_source = true
 links = [
 	{ url = "@/blog/_index.md", name = "Blog" },
 	{ url = "@/devlog/_index.md", name = "Devlog" },
