@@ -8,6 +8,7 @@ prettier = "latest"
 crush = "latest"
 zola = "latest"
 node = "latest"
+miniserve = "latest"
 # wrangler = { version = "latest", allow_builds = ["esbuild", "sharp", "workerd"] }
 
 [settings]
@@ -19,7 +20,8 @@ run = "bash scripts/fetch.sh"
 description = "fetch the latest posts"
 
 [tasks.build]
-run = ["mise run fetch", "rm -rf public", "zola build --force", "bun install --frozen-lockfile", "bun run build", "pagefind --site public"]
+# run = ["mise run fetch", "rm -rf public", "zola build --force", "bun install --frozen-lockfile", "bun run build", "pagefind --site public"]
+run = ["mise run fetch", "rm -rf public", "zola build --force", "pagefind --site public"]
 description = "build the site"
 
 [tasks.dev]

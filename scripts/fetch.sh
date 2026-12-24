@@ -81,5 +81,3 @@ clean_content_dir "content/notes"
 copy_markdown_tree "$SRC_DIR/content/posts" "content/blog"
 copy_markdown_tree "$SRC_DIR/content/devlogs" "content/devlog"
 copy_markdown_tree "$SRC_DIR/content/notes" "content/notes"
-
-node scripts/prepare-posts.mjs

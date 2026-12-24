@@ -148,10 +148,43 @@
 	<script src="{{ get_url(path='pagefind/pagefind-component-ui.js') }}" type="module"></script>
 	{%- endif %}
 
+	{%- set og_image_raw = "" -%}
 	{%- if page?.extra?.banner %}
-		{%- set og_image = current_url ~ page.extra.banner -%}
+		{%- set og_image_raw = page.extra.banner -%}
+	{%- elif page?.extra?.image %}
+		{%- set og_image_raw = page.extra.image -%}
+	{%- endif %}
+
+	{%- if og_image_raw %}
+		{%- set og_image_is_custom = true -%}
+		{%- if og_image_raw is matching(pat='^https?://') %}
+			{%- set image = og_image_raw -%}
+		{%- elif og_image_raw is starting_with(pat='/') %}
+			{%- set image = get_url(path=og_image_raw) -%}
+		{%- else %}
+			{%- set image = current_url ~ og_image_raw -%}
+		{%- endif %}
+		{%- set og_image_alt = page.extra?.banner_alt | default(value=page.title) -%}
+		{%- if image is matching(pat='(?i)[.]webp(?:[?#]|$)') %}
+			{%- set og_image_type = "image/webp" -%}
+		{%- elif image is matching(pat='(?i)[.]png(?:[?#]|$)') %}
+			{%- set og_image_type = "image/png" -%}
+		{%- elif image is matching(pat='(?i)[.]jpe?g(?:[?#]|$)') %}
+			{%- set og_image_type = "image/jpeg" -%}
+		{%- elif image is matching(pat='(?i)[.]gif(?:[?#]|$)') %}
+			{%- set og_image_type = "image/gif" -%}
+		{%- elif image is matching(pat='(?i)[.]avif(?:[?#]|$)') %}
+			{%- set og_image_type = "image/avif" -%}
+		{%- else %}
+			{%- set og_image_type = "" -%}
+		{%- endif %}
+		{%- set twitter_card = "summary_large_image" -%}
 	{%- else %}
-		{%- set og_image = get_url(path="fanzine.webp") -%}
+		{%- set og_image_is_custom = false -%}
+		{%- set image = get_url(path="img.jpg") -%}
+		{%- set og_image_alt = "Pratyay Mustafi" -%}
+		{%- set og_image_type = "image/jpeg" -%}
+		{%- set twitter_card = "summary" -%}
 	{%- endif %}
 
 	<meta property="og:site_name" content="{{ config.title }}" />
@@ -180,23 +213,28 @@
 		<meta property="og:type" content="website" />
 	{%- endif %}
 
-	<meta property="og:image" content="{{ og_image | safe }}" />
-	{%- if not page?.extra?.banner %}
-		<meta property="og:image:alt" content="Pratyay writes cover art" />
-		<meta property="og:image:width" content="500" />
-		<meta property="og:image:height" content="715" />
-		<meta property="og:image:type" content="image/webp" />
+	<meta property="og:image" content="{{ image | safe }}" />
+	<meta property="og:image:alt" content="{{ og_image_alt }}" />
+	{%- if og_image_is_custom %}
+		{%- if page?.extra?.banner and page?.extra?.banner_width and page?.extra?.banner_height %}
+			<meta property="og:image:width" content="{{ page.extra.banner_width }}" />
+			<meta property="og:image:height" content="{{ page.extra.banner_height }}" />
+		{%- endif %}
+	{%- else %}
+		<meta property="og:image:width" content="137" />
+		<meta property="og:image:height" content="169" />
+	{%- endif %}
+	{%- if og_image_type %}
+		<meta property="og:image:type" content="{{ og_image_type }}" />
 	{%- endif %}
 
-	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:card" content="{{ twitter_card }}" />
 	<meta name="twitter:site" content="@realPratyay" />
 	<meta name="twitter:creator" content="@realPratyay" />
 	<meta name="twitter:title" content="{{ meta_title }}" />
 	<meta name="twitter:description" content="{{ meta_desc }}" />
-	<meta name="twitter:image" content="{{ og_image | safe }}" />
-	{%- if not page?.extra?.banner %}
-		<meta name="twitter:image:alt" content="Pratyay writes cover art" />
-	{%- endif %}
+	<meta name="twitter:image" content="{{ image | safe }}" />
+	<meta name="twitter:image:alt" content="{{ og_image_alt }}" />
 
 	{%- if current_path %}
 		<script type="application/ld+json">
@@ -212,7 +250,7 @@
 					"@id": "https://www.pratyay.online/#person",
 					"name": "Pratyay Mustafi",
 					"url": "https://www.pratyay.online/",
-					"image": "https://www.pratyay.online/fanzine.webp",
+					"image": "https://www.pratyay.online/img.jpg",
 					"description": "Software developer, Linux enthusiast, and open source contributor.",
 					"jobTitle": "Software Developer",
 					"sameAs": [
@@ -338,7 +376,7 @@
 				{%- if meta_desc %}
 				"description": {{ meta_desc | json_encode | safe }},
 				{%- endif %}
-				"image": {{ og_image | json_encode | safe }},
+				"image": {{ image | json_encode | safe }},
 				{%- if page.date %}
 				"datePublished": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ') }}",
 				{%- if page.updated %}
@@ -358,7 +396,7 @@
 					"@id": "https://www.pratyay.online/#person",
 					"name": "Pratyay Mustafi",
 					"url": "https://www.pratyay.online/",
-					"image": "https://www.pratyay.online/fanzine.webp"
+					"image": "https://www.pratyay.online/img.jpg"
 				},
 				{%- if page.taxonomies?.tags %}
 				"keywords": {{ page.taxonomies.tags | join(sep=", ") | json_encode | safe }},

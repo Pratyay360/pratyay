@@ -21,7 +21,7 @@
 	<div itemprop="publisher" itemscope itemtype="https://schema.org/Person" style="display:none">
 		<span itemprop="name">Pratyay Mustafi</span>
 		<link itemprop="url" href="{{ config.base_url | safe }}/" />
-		<link itemprop="image" href="{{ get_url(path='fanzine.webp') | safe }}" />
+		<link itemprop="image" href="{{ get_url(path='img.jpg') | safe }}" />
 	</div>
 	{%- if page.updated %}
 		<meta itemprop="dateModified" content="{{ page.updated | date(format='%Y-%m-%dT%H:%M:%SZ') }}" />
@@ -34,7 +34,25 @@
 	<meta itemprop="inLanguage" content="en-US" />
 	<link itemprop="mainEntityOfPage" href="{{ page.permalink | safe }}" />
 	<link class="u-url" itemprop="url" href="{{ page.permalink | safe }}" />
-	<meta itemprop="image" content="{{ get_url(path='fanzine.webp') | safe }}" />
+	{%- if page?.extra?.banner %}
+		{%- set post_image_raw = page.extra.banner -%}
+	{%- elif page?.extra?.image %}
+		{%- set post_image_raw = page.extra.image -%}
+	{%- else %}
+		{%- set post_image_raw = "" -%}
+	{%- endif %}
+	{%- if post_image_raw %}
+		{%- if post_image_raw is matching(pat='^https?://') %}
+			{%- set post_image = post_image_raw -%}
+		{%- elif post_image_raw is starting_with(pat='/') %}
+			{%- set post_image = get_url(path=post_image_raw) -%}
+		{%- else %}
+			{%- set post_image = current_url ~ post_image_raw -%}
+		{%- endif %}
+	{%- else %}
+		{%- set post_image = get_url(path='img.jpg') -%}
+	{%- endif %}
+	<meta itemprop="image" content="{{ post_image | safe }}" />
 
 	{%- if page?.extra?.banner %}
 	<figure class="article-banner">

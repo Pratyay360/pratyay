@@ -11,7 +11,7 @@ generate_feeds = true
 feed_filenames = ["rss.xml"]
 generate_sitemap = true
 generate_robots_txt = true
-build_search_index = true
+build_search_index = false
 
 taxonomies = [{ name = "tags", feed = true }]
 skip_content_templating = ["blog/**", "devlog/**", "notes/**" ]
@@ -30,8 +30,6 @@ light_theme = "solarized-light"
 dark_theme = "solarized-dark"
 style = "class"
 
-[search]
-index_format = "fuse_json"
 
 [extra]
 brand = "Pratyay Mustafi"
@@ -41,7 +39,7 @@ styles = ["css/style.css"]
 show_copy_button = true
 show_reading_time = true
 show_share_button = true
-show_backlinks = false
+show_backlinks = true
 
 [extra.nav]
 show_feed = true
