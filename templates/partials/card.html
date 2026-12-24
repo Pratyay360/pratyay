@@ -1,0 +1,24 @@
+{%- set source_path = '' -%}
+{%- if page is defined -%}
+	{%- set source_path = 'content/' ~ page.relative_path -%}
+{%- elif section is defined -%}
+	{%- set source_path = 'content/' ~ section.relative_path -%}
+{%- endif -%}
+{%- set image_pattern = `(?ms)\\A(?:---|\\+\\+\\+)\\r?\\n.*?^image:[ \\t]*(?:[>|][+-]?[ \\t]*\\r?\\n[ \\t]*|['"]?)([^\\r\\n'"#]+?)[ \\t]*(?:\\r?\\n|['"]|$).*\\z` -%}
+{%- if source_path -%}
+	{%- set raw_source = load_data(path=source_path, format='plain') -%}
+{%- else -%}
+	{%- set raw_source = '' -%}
+{%- endif -%}
+{%- if raw_source is matching(pat=image_pattern) -%}
+	{%- set card_image = raw_source | regex_replace(pattern=image_pattern, rep='$1') -%}
+	{%- if card_image is matching(pat='^https?://') -%}
+		{{ card_image }}
+	{%- else -%}
+		{{ get_url(path=card_image) }}
+	{%- endif -%}
+{%- elif config.extra.og_image is defined -%}
+	{{ get_url(path=config.extra.og_image) }}
+{%- else -%}
+	{{ get_url(path='card.png') }}
+{%- endif -%}
