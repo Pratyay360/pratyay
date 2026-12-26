@@ -11,8 +11,10 @@
 	{%- set is_noindex = page?.extra?.noindex or section?.extra?.noindex or not current_path -%}
 	{%- if is_noindex %}
 		<meta name="robots" content="noindex, nofollow" />
+	{%- elif is_thin_tag %}
+		<meta name="robots" content="noindex, follow" />
 	{%- else %}
-		<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 		<link rel="canonical" href="{{ current_url | default(value='/') | safe }}" />
 	{%- endif %}
 
@@ -152,7 +154,9 @@
 
 	<meta property="og:site_name" content="{{ config.title }}" />
 	<meta property="og:title" content="{{ meta_title }}" />
-	<meta property="og:url" content="{{ current_url | default(value='/') | safe }}" />
+	{%- if current_url is defined %}
+	<meta property="og:url" content="{{ current_url | safe }}" />
+	{%- endif %}
 	<meta property="og:description" content="{{ meta_desc }}" />
 	<meta property="og:locale" content="{{ <translate key='date_locale' default='en_US' language_strings /> }}" />
 
@@ -285,12 +289,10 @@
 						,{
 							"@type": "ListItem",
 							"position": {{ pos }},
-							"name": {{ crumb_name | json_encode | safe }},
-							{%- if is_current -%}
-							"item": {{ current_url | json_encode | safe }}
-							{%- else -%}
+							"name": {{ crumb_name | json_encode | safe }}
+							{%- if not is_current %},
 							"item": {{ get_url(path=crumb_acc, trailing_slash=true) | json_encode | safe }}
-							{%- endif -%}
+							{%- endif %}
 						}
 						{%- endif -%}
 					{%- endfor %}
