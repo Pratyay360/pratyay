@@ -86,6 +86,9 @@
 		{%- set styles = [...styles, ...section.extra.styles] %}
 	{%- endif %}
 
+	<link rel="stylesheet" href="{{ get_url(path='pagefind/pagefind-component-ui.css') | safe }}" />
+	<script src="{{ get_url(path='pagefind/pagefind-component-ui.js') }}" type="module"></script>
+
 	{%- if not config.extra?.debug?.no_styles %}
 		{%- for style in styles %}
 			{%- if style is matching(pat='^https?://') %}
@@ -143,11 +146,6 @@
 			<script type="text/javascript" defer {% if script == "count.js" %}data-goatcounter="https://{{ config.extra.goatcounter.user }}.{{ config.extra.goatcounter?.host | default(value='goatcounter.com') }}/count"{% endif %} src="{{ get_url(path=script, cachebust=true) | safe }}"></script>
 			{%- endif %}
 		{%- endfor %}
-	{%- endif %}
-
-	{%- if current_path and current_path == "/search/" %}
-	<link rel="stylesheet" href="{{ get_url(path='pagefind/pagefind-component-ui.css') | safe }}" />
-	<script src="{{ get_url(path='pagefind/pagefind-component-ui.js') }}" type="module"></script>
 	{%- endif %}
 
 	{%- set meta_image %}{% include 'partials/card.html' %}{% endset -%}
@@ -231,15 +229,17 @@
 				},
 				"potentialAction": {
 					"@type": "SearchAction",
-					"target": "https://www.pratyay.online/search/?q={search_term_string}",
-					"query-input": "required name=search_term_string"
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "https://www.pratyay.online/search/?q={search_term_string}"
+					}
 				},
 				"inLanguage": "en-US"
 			}
 		</script>
 	{%- endif %}
 
-	{%- if current_path and current_path != "/" and not is_noindex and not is_thin_tag %}
+	{% if current_path and current_path != "/" and not is_noindex and not is_thin_tag %}
 		{%- set crumbs = current_path | split(pat="/") -%}
 		{%- if page is defined and page.title -%}
 			{%- set leaf_title = page.title -%}
@@ -286,14 +286,17 @@
 							{%- else -%}
 								{%- set crumb_name = seg | capitalize -%}
 							{%- endif -%}
-						,{
-							"@type": "ListItem",
-							"position": {{ pos }},
-							"name": {{ crumb_name | json_encode | safe }}
-							{%- if not is_current %},
-							"item": {{ get_url(path=crumb_acc, trailing_slash=true) | json_encode | safe }}
-							{%- endif %}
-						}
+							{%- if is_current and current_url is defined -%}
+								{%- set crumb_item = current_url -%}
+							{%- else -%}
+								{%- set crumb_item = get_url(path=crumb_acc, trailing_slash=true) -%}
+							{%- endif -%}
+					,{
+						"@type": "ListItem",
+						"position": {{ pos }},
+						"name": {{ crumb_name | json_encode | safe }},
+						"item": {{ crumb_item | json_encode | safe }}
+					}
 						{%- endif -%}
 					{%- endfor %}
 				]
@@ -301,7 +304,7 @@
 		</script>
 	{%- endif %}
 
-	{%- if page is defined and (page.path is starting_with(pat="/blog/") or page.path is starting_with(pat="/devlog/") or page.path is starting_with(pat="/notes/")) %}
+	{% if page is defined and (page.path is starting_with(pat="/blog/") or page.path is starting_with(pat="/devlog/") or page.path is starting_with(pat="/notes/")) %}
 		{%- if page.path is starting_with(pat="/blog/") -%}
 			{%- set article_type = "BlogPosting" -%}
 			{%- set article_section = "Blog" -%}

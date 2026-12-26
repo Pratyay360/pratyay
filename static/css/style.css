@@ -517,6 +517,36 @@ hr::after {
 	height: 1.05rem;
 }
 
+#site-nav #search pagefind-modal-trigger {
+	display: inline-block;
+	--pf-background: transparent;
+	--pf-border: transparent;
+	--pf-border-focus: var(--rule);
+	--pf-input-height: 44px;
+	--pf-border-radius: 50%;
+	--pf-text-muted: var(--ink-muted);
+	--pf-outline-focus: var(--focus-color);
+}
+
+#site-nav #search pagefind-modal-trigger:hover {
+	--pf-background: var(--paper-deep);
+	--pf-text-muted: var(--ink);
+}
+
+#site-nav #search .pf-trigger-btn {
+	width: 44px !important;
+	padding: 0 !important;
+}
+
+#site-nav #search .pf-trigger-btn:active {
+	transform: translateY(1px);
+}
+
+#site-nav #search .pf-trigger-icon {
+	width: 1rem !important;
+	height: 1rem !important;
+}
+
 #site-nav .nav-dropdown > ul,
 #site-nav #theme-switcher details > ul {
 	position: absolute;
@@ -2176,7 +2206,7 @@ figcaption {
 	}
 
 	body {
-		background: var(--pagefind-ui-background);
+		background: var(--paper);
 		color: #000;
 	}
 

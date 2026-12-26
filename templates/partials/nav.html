@@ -38,9 +38,8 @@
 
 			<ul class="nav-actions" aria-label="Site tools">
 				<li id="search">
-					<a href="{{ get_url(path='@/search.md', lang=lang) }}" class="circle{% if current_url | default(value='/') | safe == get_url(path='@/search.md', lang=lang) | safe %} active{% endif %}" aria-label="{{ <translate key='search' default='Search' language_strings /> }}" title="{{ <translate key='search' default='Search' language_strings /> }}">
-						<i class="icon" aria-hidden="true"></i>
-					</a>
+					<pagefind-modal-trigger compact hide-shortcut placeholder="{{ <translate key='search' default='Search' language_strings /> }}"></pagefind-modal-trigger>
+					<pagefind-modal></pagefind-modal>
 				</li>
 				{%- if config.extra?.default_theme and config.extra.nav?.show_theme_switcher != false or config.extra.nav?.show_theme_switcher %}
 				<li id="theme-switcher">

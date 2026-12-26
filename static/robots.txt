@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /pagefind/
+Disallow: /tags/
 
 Sitemap: https://www.pratyay.online/sitemap.xml
 Sitemap: https://pratyay360.github.io/sitemap.xml
