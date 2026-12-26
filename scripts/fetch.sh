@@ -60,6 +60,66 @@ clean_content_dir() {
 	find "$dir" -mindepth 1 -maxdepth 1 ! -name '_index.md' -exec rm -rf {} +
 }
 
+# blogs_md uses Hugo-style top-level `tags`, which Zola ignores. Move them
+# under `taxonomies` so Zola generates /tags/ and individual term pages.
+normalize_front_matter() {
+	local file="$1"
+	local first_line=""
+	IFS= read -r first_line < "$file" || return 0
+
+	if [[ "$first_line" == "---" ]]; then
+		local -a fm=()
+		local line delim_line=0 n=0
+		while IFS= read -r line || [[ -n "$line" ]]; do
+			n=$((n + 1))
+			if (( n == 1 )); then
+				continue
+			fi
+			if [[ "$line" == "---" ]]; then
+				delim_line=$n
+				break
+			fi
+			fm+=("$line")
+		done < "$file"
+		(( delim_line > 0 )) || return 0
+
+		for line in "${fm[@]}"; do
+			[[ "$line" =~ ^taxonomies: ]] && return 0
+		done
+
+		local tmp in_tags=0 converted=0
+		tmp="$(mktemp)"
+		{
+			printf '%s\n' "---"
+			for line in "${fm[@]}"; do
+				if (( in_tags )); then
+					if [[ "$line" =~ ^[[:space:]]+-[[:space:]] || "$line" =~ ^[[:space:]]+$ ]]; then
+						printf '  %s\n' "$line"
+						continue
+					fi
+					in_tags=0
+				fi
+				if [[ "$line" =~ ^tags:[[:space:]]*$ ]]; then
+					printf 'taxonomies:\n  tags:\n'
+					in_tags=1
+					converted=1
+				elif [[ "$line" =~ ^tags: ]]; then
+					printf 'taxonomies:\n  %s\n' "$line"
+					converted=1
+				else
+					printf '%s\n' "$line"
+				fi
+			done
+			printf '%s\n' "---"
+			tail -n +"$((delim_line + 1))" "$file"
+		} > "$tmp"
+		if (( converted )); then
+			cat "$tmp" > "$file"
+		fi
+		rm -f "$tmp"
+	fi
+}
+
 copy_markdown_tree() {
 	local src_dir="$1"
 	local dest_dir="$2"
@@ -69,6 +129,7 @@ copy_markdown_tree() {
 		local rel="${file#"$src_dir/"}"
 		mkdir -p "$dest_dir/$(dirname "$rel")"
 		cp "$file" "$dest_dir/$rel"
+		normalize_front_matter "$dest_dir/$rel"
 	done < <(find "$src_dir" \( -type f -o -type l \) -name '*.md' ! -path "$src_dir/_index.md" -print0)
 }
 
